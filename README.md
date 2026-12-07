@@ -4,8 +4,8 @@ An interactive, web-based Python course for biology students with AI feedback (B
 
 ## Features
 
-- 10 modules covering Python fundamentals through GWAS analysis
-- 55 exercises with automatic answer checking
+- 10 modules mirroring the original Colab course: Python basics, data structures, functions and loops, files and errors, NumPy and Seaborn, pandas, Xarray, and a GWAS on lactose intolerance
+- 121 exercises with automatic answer checking
 - BioBot AI tutor (Groq/Llama) explains errors and correct answers in biology context
 - Runnable code editor in every lesson and exercise
 - Class leaderboard showing each student's progress
@@ -77,7 +77,7 @@ bio_python_tutor/
 ├── app.py                      # Main Streamlit application
 ├── requirements.txt
 ├── data/
-│   ├── exercises.py            # All 55 exercises (10 modules)
+│   ├── exercises.py            # Assembles exercises from data/content/m1..m10.py
 │   └── lessons.py              # Tutorial content for each module
 ├── utils/
 │   ├── ai_tutor.py             # BioBot — Groq/Llama feedback

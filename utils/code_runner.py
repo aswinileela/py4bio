@@ -1,5 +1,6 @@
 """Safe code execution with output capture and timeout."""
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -14,8 +15,24 @@ def _disabled_input(prompt=""):
     )
 builtins.input = _disabled_input
 src = open(sys.argv[1], encoding="utf-8").read()
-exec(compile(src, "<student_code>", "exec"), {"__name__": "__main__"})
+_g = {"__name__": "__main__"}
+try:
+    exec(compile(src, "<student_code>", "exec"), _g)
+finally:
+    # Save any matplotlib/seaborn figures the student drew so the app can show them
+    if "matplotlib.pyplot" in sys.modules:
+        import os
+        _plt = sys.modules["matplotlib.pyplot"]
+        _os_dir = os.path.join(os.path.dirname(sys.argv[1]), "_figs")
+        os.makedirs(_os_dir, exist_ok=True)
+        for _i, _n in enumerate(_plt.get_fignums()[:6]):
+            try:
+                _plt.figure(_n).savefig(os.path.join(_os_dir, f"fig{_i}.png"), dpi=110, bbox_inches="tight")
+            except Exception:
+                pass
 """
+
+DATASET_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "datasets")
 
 
 def _limits():
@@ -29,15 +46,21 @@ def _limits():
         pass
 
 
-def run_code(code: str, timeout: int = 10, extra_context: dict = None) -> dict:
+def run_code(code: str, timeout: int = 20, extra_context: dict = None) -> dict:
     """
     Execute student Python code in its OWN subprocess so that concurrent
     students never share stdout, globals or CPU-hogging loops.
     Returns a dict with: success, output, error, locals (always empty).
     """
-    result = {"success": False, "output": "", "error": "", "locals": {}}
+    result = {"success": False, "output": "", "error": "", "locals": {}, "images": []}
 
     with tempfile.TemporaryDirectory(prefix="py4bio_") as tmp:
+        # Make the course datasets (FASTA, CSV, ...) available in the working folder
+        if os.path.isdir(DATASET_DIR):
+            for name in os.listdir(DATASET_DIR):
+                src = os.path.join(DATASET_DIR, name)
+                if os.path.isfile(src):
+                    shutil.copy(src, os.path.join(tmp, name))
         code_path = os.path.join(tmp, "student.py")
         with open(code_path, "w", encoding="utf-8") as f:
             f.write(code or "")
@@ -64,11 +87,16 @@ def run_code(code: str, timeout: int = 10, extra_context: dict = None) -> dict:
             )
             return result
 
+        figdir = os.path.join(tmp, "_figs")
+        if os.path.isdir(figdir):
+            for fn in sorted(os.listdir(figdir)):
+                with open(os.path.join(figdir, fn), "rb") as f:
+                    result["images"].append(f.read())
+
     result["output"] = proc.stdout
     if proc.returncode == 0:
         result["success"] = True
-        if proc.stderr:
-            result["error"] = proc.stderr
+        # Warnings on stderr (e.g. matplotlib's plt.show() note) are not student errors
     else:
         err = proc.stderr
         if "MemoryError" in err:

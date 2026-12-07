@@ -286,18 +286,18 @@ def render_lesson(mod: dict):
     st.info(lesson["intro"])
     st.divider()
 
-    for section in lesson["sections"]:
+    for _si, section in enumerate(lesson["sections"]):
         st.markdown(f"### {section['heading']}")
         st.markdown(
             f'<div class="lesson-section">\n\n{section["content"]}\n\n</div>',
             unsafe_allow_html=True,
         )
 
-        for ex in section.get("examples", []):
+        for _ei, ex in enumerate(section.get("examples", [])):
             st.markdown(f'<div class="example-label">Try it — {ex["title"]}</div>',
                         unsafe_allow_html=True)
             # Runnable code block
-            ex_key = f"lesson_{mod['id']}_{ex['title'].replace(' ','_')}"
+            ex_key = f"lesson_{mod['id']}_{_si}_{_ei}"
             if ex_key not in st.session_state:
                 st.session_state[ex_key] = ex["code"]
 
@@ -327,8 +327,11 @@ def render_lesson(mod: dict):
                 elif res["output"]:
                     st.markdown(f'<div class="output-box">{_html.escape(res["output"])}</div>',
                                 unsafe_allow_html=True)
-                else:
+                elif not res.get("images"):
                     st.info("Ran without error, no output produced.", icon="ℹ️")
+                if not res["error"]:
+                    for _img in res.get("images", []):
+                        st.image(_img)
 
             if ex.get("note"):
                 st.markdown(f'<div class="example-note">💡 {ex["note"]}</div>',
@@ -474,6 +477,7 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
                         ai_fb = f"BioBot could not respond: {e}"
             st.session_state.last_result[ex_id] = {
                 "output": res["output"],
+                "images": res.get("images", []),
                 "error": res["error"],
                 "correct": False,
                 "ai_feedback": ai_fb,
@@ -483,8 +487,11 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
         elif res["output"]:
             st.markdown("**Output:**")
             st.markdown(f'<div class="output-box">{_html.escape(res["output"])}</div>', unsafe_allow_html=True)
-        else:
+        elif not res.get("images"):
             st.info("Code ran without error but produced no output.", icon="ℹ️")
+        if not res["error"]:
+            for _img in res.get("images", []):
+                st.image(_img)
 
     # ── Submit ────────────────────────────────────────────────────────────────
     if check_clicked:
@@ -534,6 +541,7 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
 
             st.session_state.last_result[ex_id] = {
                 "output": res["output"],
+                "images": res.get("images", []),
                 "error": res["error"],
                 "correct": correct,
                 "ai_feedback": ai_fb,
@@ -554,6 +562,9 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
         elif last["output"]:
             st.markdown("**Output:**")
             st.markdown(f'<div class="output-box">{_html.escape(last["output"])}</div>', unsafe_allow_html=True)
+        if not last["error"]:
+            for _img in last.get("images", []):
+                st.image(_img)
 
         is_run_only = last.get("is_run", False)
         if last["error"] or not last["correct"]:

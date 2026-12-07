@@ -195,7 +195,7 @@ pyBio/
 ├── SETUP.md                      # This file
 ├── README.md                     # Course overview
 ├── data/
-│   ├── exercises.py              # All 70 exercises (10 modules)
+│   ├── exercises.py              # Assembles exercises from data/content (m1..m10)
 │   └── lessons.py                # Tutorial content + further reading
 ├── utils/
 │   ├── ai_tutor.py               # BioBot — Groq + Ollama fallback
