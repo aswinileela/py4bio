@@ -25,6 +25,9 @@ st.set_page_config(
 # ─── CSS ──────────────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
+/* Next Module button: green */
+.st-key-next_module button{background:#16a34a !important;border:1px solid #22c55e !important;color:#fff !important;font-weight:600;}
+.st-key-next_module button:hover{background:#15803d !important;border-color:#4ade80 !important;}
 /* ── Result banners ── */
 .correct-banner{background:#0f2d1f;border-left:4px solid #22c55e;border-radius:4px;
   padding:12px 16px;margin:10px 0;color:#bbf7d0;font-size:.95rem;}
@@ -327,7 +330,7 @@ def render_lesson(mod: dict):
             st.markdown("")  # spacer
 
     st.divider()
-    st.info("Ready? Click an **Exercise** tab above to practise what you have just learned.")
+    st.info("Ready? Click the **Exercises** button below to practise what you have just learned.")
 
 
 # ─── Visualisations ───────────────────────────────────────────────────────────
@@ -600,8 +603,37 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
 
 
 # ─── Module overview ──────────────────────────────────────────────────────────
+def render_view_toggle(mod_id, where):
+    """Tutorial / Exercises switch. Shown at top and bottom of each module."""
+    vcol1, vcol2, _spacer = st.columns([1, 1, 4])
+    if vcol1.button("Tutorial & Examples",
+                    type="primary" if st.session_state.active_module_view == "tutorial" else "secondary",
+                    width="stretch", key=f"vtab_tut_{where}_{mod_id}"):
+        st.session_state.active_module_view = "tutorial"
+        st.session_state.scroll_top = True
+        st.rerun()
+    if vcol2.button("Exercises",
+                    type="primary" if st.session_state.active_module_view == "exercises" else "secondary",
+                    width="stretch", key=f"vtab_ex_{where}_{mod_id}"):
+        st.session_state.active_module_view = "exercises"
+        st.session_state.scroll_top = True
+        st.rerun()
+
+
+def _scroll_to_top_if_needed():
+    if st.session_state.pop("scroll_top", False):
+        import streamlit.components.v1 as components
+        components.html(
+            "<script>const d=window.parent.document;"
+            "for (const sel of ['section.main','[data-testid=\"stMain\"]','[data-testid=\"stAppViewContainer\"]'])"
+            "{const e=d.querySelector(sel); if(e) e.scrollTo({top:0});}</script>",
+            height=0,
+        )
+
+
 # ─── Learning page ────────────────────────────────────────────────────────────
 def render_learning():
+    _scroll_to_top_if_needed()
     mod = MODULES[st.session_state.current_module_idx]
     exercises = mod["exercises"]
     idx = st.session_state.current_module_idx
@@ -619,17 +651,7 @@ def render_learning():
     )
 
     # ── View toggle (replaces st.tabs so sidebar can control it) ─────────────
-    vcol1, vcol2, _spacer = st.columns([1, 1, 4])
-    if vcol1.button("Tutorial & Examples",
-                    type="primary" if st.session_state.active_module_view == "tutorial" else "secondary",
-                    width="stretch", key=f"vtab_tut_{mod_id}"):
-        st.session_state.active_module_view = "tutorial"
-        st.rerun()
-    if vcol2.button("Exercises",
-                    type="primary" if st.session_state.active_module_view == "exercises" else "secondary",
-                    width="stretch", key=f"vtab_ex_{mod_id}"):
-        st.session_state.active_module_view = "exercises"
-        st.rerun()
+    render_view_toggle(mod_id, "top")
     st.divider()
 
     if st.session_state.active_module_view == "tutorial":
@@ -674,15 +696,21 @@ def render_learning():
         # ── Show the selected exercise ────────────────────────────────────────
         render_exercise(mod, exercises[ex_idx], ex_num=ex_idx + 1)
 
-    # Bottom module navigation
+    # Bottom: view switch (so students needn't scroll up) + module navigation
     st.divider()
+    render_view_toggle(mod_id, "bottom")
+    st.markdown("")
     c1, c2, c3 = st.columns([1, 2, 1])
     if idx > 0 and c1.button("← Previous Module", width="stretch"):
-        st.session_state.current_module_idx -= 1; st.rerun()
+        st.session_state.current_module_idx -= 1
+        st.session_state.scroll_top = True
+        st.rerun()
     c2.markdown(f"<div style='text-align:center;color:#64748b;'>"
                 f"Module {idx+1} of {len(MODULES)}</div>", unsafe_allow_html=True)
-    if idx < len(MODULES) - 1 and c3.button("Next Module →", width="stretch"):
-        st.session_state.current_module_idx += 1; st.rerun()
+    if idx < len(MODULES) - 1 and c3.button("Next Module →", width="stretch", key="next_module"):
+        st.session_state.current_module_idx += 1
+        st.session_state.scroll_top = True
+        st.rerun()
 
 
 # ─── Leaderboard ──────────────────────────────────────────────────────────────
