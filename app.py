@@ -77,7 +77,7 @@ button[data-testid="stBaseButton-primary"]:hover{background:#2f5aa3 !important;b
   border-radius:4px;padding:16px 20px;margin:12px 0;line-height:1.75;}
 /* ── Code output ── */
 .output-box{background:rgba(128,128,128,.14);border:1px solid rgba(128,128,128,.35);border-radius:4px;padding:12px 16px;
-  font-family:"Fira Code","Consolas",monospace;font-size:.875rem;
+  font-family:"Fira Code","Consolas",monospace;font-size:1.1rem;
   white-space:pre-wrap;margin:8px 0;}
 /* ── Hints ── */
 .hint-box{background:rgba(217,119,6,.14);border-left:4px solid #d97706;border-radius:4px;
@@ -394,8 +394,8 @@ def render_lesson(mod: dict):
                 language="python",
                 theme=ACE_THEME,
                 key=f"ace_{ex_key}",
-                height=max(120, ex["code"].count("\n") * 22 + 60),
-                font_size=13,
+                height=max(160, (ex["code"].count("\n") + 3) * 25 + 30),
+                font_size=20,
                 tab_size=4,
                 show_gutter=True,
                 show_print_margin=False,
@@ -511,7 +511,7 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
     code = st_ace(
         value=st.session_state[code_key],
         language="python", theme=ACE_THEME,
-        key=f"ace_{ex_id}", height=220, font_size=14,
+        key=f"ace_{ex_id}", height=300, font_size=20,
         tab_size=4, show_gutter=True, show_print_margin=False,
         auto_update=True,
     )
