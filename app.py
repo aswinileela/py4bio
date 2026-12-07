@@ -2,6 +2,7 @@
 Python for Biologists — AI Tutor
 Modules 1-9 | Student login | Supabase leaderboard | Lesson + Exercise tabs
 """
+import html as _html
 import streamlit as st
 from streamlit_ace import st_ace
 import plotly.graph_objects as go
@@ -321,10 +322,10 @@ def render_lesson(mod: dict):
                 if res["error"]:
                     fe = friendly_error(res["error"])
                     st.markdown(f'<div class="error-banner">{fe}<br><br>'
-                                f'<details><summary>Full error</summary><pre>{res["error"]}</pre></details></div>',
+                                f'<details><summary>Full error</summary><pre>{_html.escape(res["error"])}</pre></details></div>',
                                 unsafe_allow_html=True)
                 elif res["output"]:
-                    st.markdown(f'<div class="output-box">{res["output"]}</div>',
+                    st.markdown(f'<div class="output-box">{_html.escape(res["output"])}</div>',
                                 unsafe_allow_html=True)
                 else:
                     st.info("Ran without error, no output produced.", icon="ℹ️")
@@ -481,7 +482,7 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
             }
         elif res["output"]:
             st.markdown("**Output:**")
-            st.markdown(f'<div class="output-box">{res["output"]}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="output-box">{_html.escape(res["output"])}</div>', unsafe_allow_html=True)
         else:
             st.info("Code ran without error but produced no output.", icon="ℹ️")
 
@@ -552,7 +553,7 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
             )
         elif last["output"]:
             st.markdown("**Output:**")
-            st.markdown(f'<div class="output-box">{last["output"]}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="output-box">{_html.escape(last["output"])}</div>', unsafe_allow_html=True)
 
         is_run_only = last.get("is_run", False)
         if last["error"] or not last["correct"]:
