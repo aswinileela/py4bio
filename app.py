@@ -25,9 +25,9 @@ st.set_page_config(
 # ─── CSS ──────────────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
-/* Exercises tab: orange (top and bottom) */
-[class*="st-key-vtab_ex_"] button{background:#9a3412 !important;border:1px solid #c2410c !important;color:#fed7aa !important;font-weight:600;}
-[class*="st-key-vtab_ex_"] button:hover{background:#7c2d12 !important;border-color:#ea580c !important;}
+/* Exercises tab: muted gold (Py4Bio yellow) (top and bottom) */
+[class*="st-key-vtab_ex_"] button{background:#b7791f !important;border:1px solid #d69e2e !important;color:#fffbeb !important;font-weight:600;}
+[class*="st-key-vtab_ex_"] button:hover{background:#975a16 !important;border-color:#ecc94b !important;}
 /* Next Module button: green */
 .st-key-next_module button{background:#16a34a !important;border:1px solid #22c55e !important;color:#fff !important;font-weight:600;}
 .st-key-next_module button:hover{background:#15803d !important;border-color:#4ade80 !important;}
