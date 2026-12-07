@@ -25,6 +25,9 @@ st.set_page_config(
 # ─── CSS ──────────────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
+/* Exercises tab: orange (top and bottom) */
+[class*="st-key-vtab_ex_"] button{background:#ea580c !important;border:1px solid #fb923c !important;color:#fff !important;font-weight:600;}
+[class*="st-key-vtab_ex_"] button:hover{background:#c2410c !important;border-color:#fdba74 !important;}
 /* Next Module button: green */
 .st-key-next_module button{background:#16a34a !important;border:1px solid #22c55e !important;color:#fff !important;font-weight:600;}
 .st-key-next_module button:hover{background:#15803d !important;border-color:#4ade80 !important;}
@@ -226,6 +229,8 @@ def render_sidebar():
                 if st.button(label, key=f"nav_{i}", width="stretch", type=btn_t):
                     st.session_state.current_module_idx = i
                     st.session_state.current_page = "learning"
+                    st.session_state.active_module_view = "tutorial"
+                    st.session_state.scroll_top = True
                     st.rerun()
 
         # ── Exercise shortcuts for current module ─────────────────────────────
@@ -703,12 +708,14 @@ def render_learning():
     c1, c2, c3 = st.columns([1, 2, 1])
     if idx > 0 and c1.button("← Previous Module", width="stretch"):
         st.session_state.current_module_idx -= 1
+        st.session_state.active_module_view = "tutorial"
         st.session_state.scroll_top = True
         st.rerun()
     c2.markdown(f"<div style='text-align:center;color:#64748b;'>"
                 f"Module {idx+1} of {len(MODULES)}</div>", unsafe_allow_html=True)
     if idx < len(MODULES) - 1 and c3.button("Next Module →", width="stretch", key="next_module"):
         st.session_state.current_module_idx += 1
+        st.session_state.active_module_view = "tutorial"
         st.session_state.scroll_top = True
         st.rerun()
 
