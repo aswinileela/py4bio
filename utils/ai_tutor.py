@@ -98,25 +98,53 @@ def _build_user_message(
 # ── Groq backend ───────────────────────────────────────────────────────────────
 
 def _groq_feedback(user_msg: str, api_key: str) -> str:
+    """Call Groq, retrying with backoff when many students hit the rate limit."""
+    import random
+    import time
     from groq import Groq
-    client = Groq(api_key=api_key)
-    resp = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user",   "content": user_msg},
-        ],
-        temperature=0.7,
-        max_tokens=350,
-    )
-    return resp.choices[0].message.content
+    client = Groq(api_key=api_key, max_retries=0)
+    last = None
+    for attempt in range(4):
+        try:
+            resp = client.chat.completions.create(
+                model="llama-3.3-70b-versatile",
+                messages=[
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user",   "content": user_msg},
+                ],
+                temperature=0.7,
+                max_tokens=350,
+            )
+            return resp.choices[0].message.content
+        except Exception as e:
+            last = e
+            msg = str(e).lower()
+            transient = any(t in msg for t in ("429", "rate", "503", "overloaded", "timeout", "connection"))
+            if not transient or attempt == 3:
+                break
+            time.sleep(2 ** attempt + random.random())  # 1s, 2s, 4s (+ jitter)
+    raise last
 
 
 # ── Ollama backend ─────────────────────────────────────────────────────────────
 
+def _ollama_model() -> str:
+    """Use OLLAMA_MODEL if installed, otherwise the first installed model."""
+    try:
+        with urllib.request.urlopen("http://localhost:11434/api/tags", timeout=3) as r:
+            names = [m["name"] for m in json.loads(r.read()).get("models", [])]
+    except Exception:
+        return OLLAMA_MODEL
+    for n in names:
+        if n == OLLAMA_MODEL or n.startswith(OLLAMA_MODEL + ":"):
+            return n
+    return names[0] if names else OLLAMA_MODEL
+
+
 def _ollama_feedback(user_msg: str) -> str:
     payload = json.dumps({
-        "model": OLLAMA_MODEL,
+        "model": _ollama_model(),
+        "think": False,
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user",   "content": user_msg},
@@ -133,7 +161,9 @@ def _ollama_feedback(user_msg: str) -> str:
     )
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = json.loads(resp.read())
-    return data["message"]["content"]
+    import re
+    text = data["message"]["content"]
+    return re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
 
 
 def ollama_available() -> bool:

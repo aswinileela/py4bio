@@ -1017,7 +1017,7 @@ LESSONS = {
                             '    seq = seq.upper()\n'
                             '    return round((seq.count("G") + seq.count("C")) / len(seq) * 100, 1)\n\n'
                             'sequences = ["ATGCGCGCTA", "AAAATTTTCC", "GCGCGCGCGC", "ATATATCGCG"]\n\n'
-                            'header = f"{"No.":<4} {"Sequence":<15} {"Length":>8} {"GC%":>6}"\n'
+                            'header = f"{\'No.\':<4} {\'Sequence\':<15} {\'Length\':>8} {\'GC%\':>6}"\n'
                             'print(header)\n'
                             'print("-" * 36)\n'
                             'for i, seq in enumerate(sequences, start=1):\n'

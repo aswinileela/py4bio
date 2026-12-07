@@ -230,8 +230,8 @@ MODULES = [
                 ),
                 "starter_code": 'DNA = "ACTGATCGATTACGTATAGTATTTGCTATCATACATATATATCGATGCGTTCAT"\n# Calculate AT content\n',
                 "check_type": "number",
-                "expected_output": "63.0",
-                "expected_description": "AT content ≈ 63.0%",
+                "expected_output": "68.52",
+                "expected_description": "AT content ≈ 68.52% (print the unrounded value or round to 2 decimals)",
                 "hints": [
                     'Use `.count("A")` and `.count("T")`.',
                     'at = (DNA.count("A") + DNA.count("T")) / len(DNA) * 100\nprint(at)',
@@ -277,8 +277,8 @@ MODULES = [
                 ),
                 "starter_code": 'DNA = "ACTGATCGATTACGTATAGTAGAATTCTATCATACATATATATCGATGCGTTCAT"\n# Calculate fragment lengths\n',
                 "check_type": "contains",
-                "expected_output": "21",
-                "expected_description": "first fragment 21 bp, second 33 bp",
+                "expected_output": "22",
+                "expected_description": "first fragment 22 bp, second 33 bp",
                 "hints": [
                     '`DNA.find("GAATTC")` gives the position of the cut site.',
                     "cut = DNA.find(\"GAATTC\") + 1\nprint(len(DNA[:cut]))\nprint(len(DNA[cut:]))",
@@ -974,7 +974,7 @@ MODULES = [
                     "Here we use `io.StringIO` to simulate a file in memory.\n\n"
                     "Complete the loop: skip header lines (starting with `>`), "
                     "accumulate the total number of bases, and print the result.\n\n"
-                    "Expected output: `Total bases: 27`"
+                    "Expected output: `Total bases: 24`"
                 ),
                 "starter_code": (
                     "import io\n\n"
@@ -986,8 +986,8 @@ MODULES = [
                     "print(f\"Total bases: {total}\")\n"
                 ),
                 "check_type": "exact",
-                "expected_output": "Total bases: 27",
-                "expected_description": "Total bases: 27",
+                "expected_output": "Total bases: 24",
+                "expected_description": "Total bases: 24",
                 "hints": [
                     "Check `if line and not line.startswith('>'):`",
                     "total += len(line)",
@@ -1377,7 +1377,7 @@ MODULES = [
                     "1. Print how many NaN values are in each column (`df.isna().sum()`)\n"
                     "2. Drop all rows with any NaN using `dropna()`\n"
                     "3. Print the shape of the clean DataFrame\n\n"
-                    "Expected final shape: `(3, 3)`"
+                    "Expected final shape: `(2, 3)`"
                 ),
                 "starter_code": (
                     "import pandas as pd\n"
@@ -1392,8 +1392,8 @@ MODULES = [
                     "# 3. Print shape\n"
                 ),
                 "check_type": "contains",
-                "expected_output": "(3, 3)",
-                "expected_description": "clean DataFrame shape is (3, 3)",
+                "expected_output": "(2, 3)",
+                "expected_description": "clean DataFrame shape is (2, 3)",
                 "hints": [
                     "`df.isna().sum()` counts NaN per column.",
                     "`clean = df.dropna()`",

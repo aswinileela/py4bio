@@ -123,7 +123,7 @@ def render_login():
     with c2:
         _l, _m, _r = st.columns([1, 4, 1])
         with _m:
-            st.image("assets/logo.jpg", use_container_width=True)
+            st.image("assets/logo.jpg", width="stretch")
         st.markdown(
             '<div class="page-title" style="text-align:center;font-size:3.2rem;margin-top:-8px;">'
             'Python for Biologists</div>',
@@ -155,7 +155,7 @@ def render_login():
         st.markdown("<br>", unsafe_allow_html=True)
         name = st.text_input("Your full name:", placeholder="e.g. Jane Smith", key="name_input")
 
-        if st.button("Start Learning", use_container_width=True, type="primary"):
+        if st.button("Start Learning", width="stretch", type="primary"):
             name = name.strip()
             if not name:
                 st.warning("Please enter your name first.")
@@ -185,7 +185,7 @@ def render_login():
 # ─── Sidebar ──────────────────────────────────────────────────────────────────
 def render_sidebar():
     with st.sidebar:
-        st.image("assets/logo.jpg", use_container_width=True)
+        st.image("assets/logo.jpg", width="stretch")
         st.markdown(
             '<div class="brand-course">Python for Biologists</div>'
             '<div class="brand">AI-Powered Course</div>'
@@ -205,9 +205,9 @@ def render_sidebar():
         st.markdown('<div class="section-label">Navigation</div>', unsafe_allow_html=True)
         lrn_type = "primary" if st.session_state.current_page == "learning" else "secondary"
         lb_type  = "primary" if st.session_state.current_page == "leaderboard" else "secondary"
-        if st.button("Course Modules", use_container_width=True, type=lrn_type):
+        if st.button("Course Modules", width="stretch", type=lrn_type):
             st.session_state.current_page = "learning"; st.rerun()
-        if st.button("Class Leaderboard", use_container_width=True, type=lb_type):
+        if st.button("Class Leaderboard", width="stretch", type=lb_type):
             st.session_state.current_page = "leaderboard"; st.rerun()
 
         if st.session_state.current_page == "learning":
@@ -220,7 +220,7 @@ def render_sidebar():
                 title_short = mod["title"].split(":", 1)[1].strip() if ":" in mod["title"] else mod["title"]
                 label = f"{'► ' if active else ''}M{i+1}: {title_short}  ({mod_done}/{len(mod['exercises'])})"
                 btn_t = "primary" if active else "secondary"
-                if st.button(label, key=f"nav_{i}", use_container_width=True, type=btn_t):
+                if st.button(label, key=f"nav_{i}", width="stretch", type=btn_t):
                     st.session_state.current_module_idx = i
                     st.session_state.current_page = "learning"
                     st.rerun()
@@ -240,7 +240,7 @@ def render_sidebar():
                 tick = " ✓" if is_done else ""
                 btn_t = "primary" if is_active else "secondary"
                 if st.button(f"Ex {i+1}: {ex['title']}{tick}", key=f"sb_ex_{ex['id']}",
-                             use_container_width=True, type=btn_t):
+                             width="stretch", type=btn_t):
                     st.session_state.current_ex_idx[cur_mod_id] = i
                     st.session_state.active_module_view = "exercises"
                     st.rerun()
@@ -261,7 +261,7 @@ def render_sidebar():
             st.warning("BioBot offline — no AI feedback", icon="⚠️")
             st.caption("Add a free Groq key above, or run: `ollama serve`")
         st.divider()
-        if st.button("Log out", use_container_width=True):
+        if st.button("Log out", width="stretch"):
             st.session_state.student_name = ""; st.rerun()
 
 
@@ -364,21 +364,21 @@ def _manhattan(snps, pvals):
 VIZ_MAP = {
     "m2_e6": lambda: st.plotly_chart(_bar_nuc(
         "ACTGATCGATTACGTATAGTATTTGCTATCATACATATATATCGATGCGTTCAT",
-        "Nucleotide Composition"), use_container_width=True),
+        "Nucleotide Composition"), width="stretch"),
     "m5_e3": lambda: st.plotly_chart(_bar_gc(
         ["AACTCGTCATCTAC","CGCACCTCGCCA","ATAGCAAGAATTAC"],
         ["AACTCGTCATCTAC","CGCACCTCGCCA","ATAGCAAGAATTAC"]),
-        use_container_width=True),
+        width="stretch"),
     "m6_e4": lambda: st.plotly_chart(_bar_gc(
         ["ATGCGC","AATTCC","GCGCGC","ATATAT"],
         ["ATGCGC","AATTCC","GCGCGC","ATATAT"]),
-        use_container_width=True),
+        width="stretch"),
     "m9_e4": lambda: st.plotly_chart(_manhattan(
         ["rs1234","rs5678","rs9101","rs1121","rs3141"],
-        [0.001, 0.32, 0.045, 0.87, 0.003]), use_container_width=True),
+        [0.001, 0.32, 0.045, 0.87, 0.003]), width="stretch"),
     "m9_e5": lambda: st.plotly_chart(_manhattan(
         ["rs1234","rs5678","rs9101","rs1121","rs3141"],
-        [0.001, 0.32, 0.045, 0.87, 0.003]), use_container_width=True),
+        [0.001, 0.32, 0.045, 0.87, 0.003]), width="stretch"),
 }
 
 
@@ -418,15 +418,15 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
         st.session_state[code_key] = code
 
     col_run, col_check, col_hint, col_sol, col_reset = st.columns(5)
-    run_clicked   = col_run.button("Run",    key=f"run_{ex_id}",  use_container_width=True)
-    check_clicked = col_check.button("Submit", key=f"chk_{ex_id}", use_container_width=True, type="primary")
-    hint_clicked  = col_hint.button("Hint",  key=f"hnt_{ex_id}",  use_container_width=True)
+    run_clicked   = col_run.button("Run",    key=f"run_{ex_id}",  width="stretch")
+    check_clicked = col_check.button("Submit", key=f"chk_{ex_id}", width="stretch", type="primary")
+    hint_clicked  = col_hint.button("Hint",  key=f"hnt_{ex_id}",  width="stretch")
     sol_clicked   = col_sol.button(
-        "Show Solution", key=f"sol_{ex_id}", use_container_width=True,
+        "Show Solution", key=f"sol_{ex_id}", width="stretch",
         disabled=(attempts < 3), help="Unlocks after 3 attempts",
     )
     reset_clicked = col_reset.button(
-        "Reset", key=f"rst_{ex_id}", use_container_width=True,
+        "Reset", key=f"rst_{ex_id}", width="stretch",
         help="Clear your result and retry from starter code",
     )
 
@@ -622,12 +622,12 @@ def render_learning():
     vcol1, vcol2, _spacer = st.columns([1, 1, 4])
     if vcol1.button("Tutorial & Examples",
                     type="primary" if st.session_state.active_module_view == "tutorial" else "secondary",
-                    use_container_width=True, key=f"vtab_tut_{mod_id}"):
+                    width="stretch", key=f"vtab_tut_{mod_id}"):
         st.session_state.active_module_view = "tutorial"
         st.rerun()
     if vcol2.button("Exercises",
                     type="primary" if st.session_state.active_module_view == "exercises" else "secondary",
-                    use_container_width=True, key=f"vtab_ex_{mod_id}"):
+                    width="stretch", key=f"vtab_ex_{mod_id}"):
         st.session_state.active_module_view = "exercises"
         st.rerun()
     st.divider()
@@ -652,7 +652,7 @@ def render_learning():
             label = f"Ex {i+1}: {ex['title']}{tick}"
             btn_type = "primary" if is_active else "secondary"
             if cols[i % ncols].button(label, key=f"pick_{ex['id']}",
-                                       use_container_width=True, type=btn_type):
+                                       width="stretch", type=btn_type):
                 st.session_state.current_ex_idx[mod_id] = i
                 st.rerun()
 
@@ -677,11 +677,11 @@ def render_learning():
     # Bottom module navigation
     st.divider()
     c1, c2, c3 = st.columns([1, 2, 1])
-    if idx > 0 and c1.button("← Previous Module", use_container_width=True):
+    if idx > 0 and c1.button("← Previous Module", width="stretch"):
         st.session_state.current_module_idx -= 1; st.rerun()
     c2.markdown(f"<div style='text-align:center;color:#64748b;'>"
                 f"Module {idx+1} of {len(MODULES)}</div>", unsafe_allow_html=True)
-    if idx < len(MODULES) - 1 and c3.button("Next Module →", use_container_width=True):
+    if idx < len(MODULES) - 1 and c3.button("Next Module →", width="stretch"):
         st.session_state.current_module_idx += 1; st.rerun()
 
 
@@ -719,7 +719,7 @@ def render_leaderboard():
             "Last Active": s["last_active"],
         })
     st.dataframe(
-        pd.DataFrame(rows), use_container_width=True, hide_index=True,
+        pd.DataFrame(rows), width="stretch", hide_index=True,
         column_config={
             "Progress %": st.column_config.ProgressColumn(
                 "Progress %", min_value=0, max_value=100, format="%.1f%%")
@@ -737,7 +737,7 @@ def render_leaderboard():
                 "Exercise": r.get("exercise_title",""),
                 "Attempts": r.get("attempts","—"),
                 "Completed": (r.get("completed_at","")[:10] if r.get("completed_at") else "—"),
-            } for r in detail]), use_container_width=True, hide_index=True)
+            } for r in detail]), width="stretch", hide_index=True)
 
     st.divider()
     st.markdown("### Class Progress by Module")
@@ -768,7 +768,7 @@ def render_leaderboard():
                 margin=dict(t=20, b=60, l=20, r=20),
                 xaxis_tickangle=-30,
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
             # Struggling exercises — highest average attempts per completion
             st.divider()
@@ -793,7 +793,7 @@ def render_leaderboard():
             if struggle_rows:
                 sdf = pd.DataFrame(struggle_rows).sort_values("Avg Attempts", ascending=False)
                 st.dataframe(
-                    sdf, use_container_width=True, hide_index=True,
+                    sdf, width="stretch", hide_index=True,
                     column_config={
                         "Avg Attempts": st.column_config.NumberColumn(
                             "Avg Attempts", format="%.1f"
