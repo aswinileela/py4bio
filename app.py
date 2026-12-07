@@ -134,6 +134,22 @@ button[data-testid="stBaseButton-primary"]:hover{background:#2f5aa3 !important;b
   padding:12px;text-align:left;font-size:.85rem;margin-bottom:6px;}
 .ex-card{background:rgba(128,128,128,.10);border:1px solid rgba(128,128,128,.30);border-radius:6px;
   padding:12px;text-align:left;font-size:.85rem;margin-bottom:6px;}
+/* ── Larger reading sizes ── */
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] li{font-size:1.18rem;line-height:1.75;}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] code{font-size:1.05rem;}
+[data-testid="stMain"] [data-testid="stCode"] code, [data-testid="stMain"] [data-testid="stCode"] pre{font-size:1.15rem !important;line-height:1.6 !important;}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] h3{font-size:1.7rem;}
+.example-note{font-size:1.08rem !important;}
+.hint-box{font-size:1.1rem !important;}
+.correct-banner,.wrong-banner{font-size:1.12rem !important;}
+.error-banner{font-size:1.08rem !important;}
+.ai-box{font-size:1.12rem !important;}
+.example-label{font-size:.88rem !important;}
+.card-sub{font-size:.98rem !important;}
+.mod-pill{font-size:.88rem !important;}
+.ex-header{font-size:1.4rem !important;}
+[data-testid="stMain"] button p{font-size:1.05rem;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -319,6 +335,14 @@ def render_sidebar():
 
 
 # ─── Lesson renderer ──────────────────────────────────────────────────────────
+def _note_html(text: str) -> str:
+    """Notes are shown inside an HTML box: escape them, then render `code` and **bold**."""
+    t = _html.escape(text)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    return t
+
+
 def _split_intro(text: str):
     """Split an intro into (lead_markdown, [(title, subtitle, bullets_markdown), ...])."""
     blocks = [b.strip() for b in re.split(r"\n\s*\n", text.strip()) if b.strip()]
@@ -422,7 +446,7 @@ def render_lesson(mod: dict):
                         st.image(_img)
 
             if ex.get("note"):
-                st.markdown(f'<div class="example-note">💡 {ex["note"]}</div>',
+                st.markdown(f'<div class="example-note">💡 {_note_html(ex["note"])}</div>',
                             unsafe_allow_html=True)
             st.markdown("")  # spacer
 
