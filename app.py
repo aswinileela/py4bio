@@ -288,7 +288,7 @@ def render_lesson(mod: dict):
     for section in lesson["sections"]:
         st.markdown(f"### {section['heading']}")
         st.markdown(
-            f'<div class="lesson-section">{section["content"]}</div>',
+            f'<div class="lesson-section">\n\n{section["content"]}\n\n</div>',
             unsafe_allow_html=True,
         )
 
