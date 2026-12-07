@@ -23,9 +23,58 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ─── CSS ──────────────────────────────────────────────────────────────────────
+# ─── Theme (follows Streamlit's Light / Dark / System setting) ────────────────
+def _theme_type() -> str:
+    try:
+        t = st.context.theme.type
+        return t if t in ("light", "dark") else "dark"
+    except Exception:
+        return "dark"
+
+
+THEME = _theme_type()
+IS_DARK = THEME == "dark"
+ACE_THEME = "monokai" if IS_DARK else "github"
+PLOTLY_TEMPLATE = "plotly_dark" if IS_DARK else "plotly_white"
+
+_PALETTES = {
+    "dark": {
+        "card-bg": "#1e293b", "card-border": "#334155", "text-strong": "#f1f5f9", "muted": "#94a3b8",
+        "subtle": "#64748b", "accent": "#60a5fa", "header-line": "#1e293b",
+        "correct-bg": "#0f2d1f", "correct-fg": "#bbf7d0",
+        "wrong-bg": "#2d0f0f", "wrong-fg": "#fecaca",
+        "error-bg": "#1f1a0a", "error-fg": "#fde68a",
+        "ai-bg": "#0c1a2e", "ai-border": "#1e3a5f", "ai-fg": "#bfdbfe", "ai-strong": "#93c5fd",
+        "out-bg": "#111827", "out-border": "#374151", "out-fg": "#d1d5db",
+        "hint-bg": "#1c1407", "hint-fg": "#fde68a",
+        "note-bg": "#0f2a1a", "note-fg": "#86efac",
+        "intro-bg": "#1e293b", "intro-border": "#3b82f6", "intro-fg": "#f1f5f9",
+        "active-bg": "#172554", "active-fg": "#bfdbfe",
+    },
+    "light": {
+        "card-bg": "#f8fafc", "card-border": "#cbd5e1", "text-strong": "#0f172a", "muted": "#475569",
+        "subtle": "#64748b", "accent": "#1d4ed8", "header-line": "#e2e8f0",
+        "correct-bg": "#dcfce7", "correct-fg": "#14532d",
+        "wrong-bg": "#fee2e2", "wrong-fg": "#7f1d1d",
+        "error-bg": "#fef3c7", "error-fg": "#78350f",
+        "ai-bg": "#eff6ff", "ai-border": "#bfdbfe", "ai-fg": "#1e3a8a", "ai-strong": "#1e40af",
+        "out-bg": "#f1f5f9", "out-border": "#cbd5e1", "out-fg": "#0f172a",
+        "hint-bg": "#fffbeb", "hint-fg": "#78350f",
+        "note-bg": "#f0fdf4", "note-fg": "#14532d",
+        "intro-bg": "#f1f5f9", "intro-border": "#2563eb", "intro-fg": "#0f172a",
+        "active-bg": "#dbeafe", "active-fg": "#1e3a8a",
+    },
+}
+_VARS = ";".join(f"--{k}:{v}" for k, v in _PALETTES[THEME].items())
+
 st.markdown("""
 <style>
+:root{__VARS__}
+/* Blue accent for primary buttons / progress (independent of Streamlit's default red) */
+button[data-testid="stBaseButton-primary"]{background:#2563eb !important;border:1px solid #3b82f6 !important;color:#fff !important;}
+button[data-testid="stBaseButton-primary"]:hover{background:#1d4ed8 !important;border-color:#60a5fa !important;}
+[data-testid="stProgress"] [role="progressbar"]{background-color:var(--card-border) !important;border-radius:6px;}
+[data-testid="stProgress"] [role="progressbar"] > div{background-color:#2563eb !important;border-radius:6px;}
 /* Exercises tab: muted gold (Py4Bio yellow) (top and bottom) */
 [class*="st-key-vtab_ex_"] button{background:#b7791f !important;border:1px solid #d69e2e !important;color:#fffbeb !important;font-weight:600;}
 [class*="st-key-vtab_ex_"] button:hover{background:#975a16 !important;border-color:#ecc94b !important;}
@@ -33,66 +82,70 @@ st.markdown("""
 .st-key-next_module button{background:#16a34a !important;border:1px solid #22c55e !important;color:#fff !important;font-weight:600;}
 .st-key-next_module button:hover{background:#15803d !important;border-color:#4ade80 !important;}
 /* ── Result banners ── */
-.correct-banner{background:#0f2d1f;border-left:4px solid #22c55e;border-radius:4px;
-  padding:12px 16px;margin:10px 0;color:#bbf7d0;font-size:.95rem;}
-.wrong-banner{background:#2d0f0f;border-left:4px solid #ef4444;border-radius:4px;
-  padding:12px 16px;margin:10px 0;color:#fecaca;font-size:.95rem;}
-.error-banner{background:#1f1a0a;border-left:4px solid #f59e0b;border-radius:4px;
-  padding:12px 16px;margin:10px 0;color:#fde68a;font-size:.9rem;line-height:1.75;}
+.correct-banner{background:var(--correct-bg);border-left:4px solid #22c55e;border-radius:4px;
+  padding:12px 16px;margin:10px 0;color:var(--correct-fg);font-size:.95rem;}
+.wrong-banner{background:var(--wrong-bg);border-left:4px solid #ef4444;border-radius:4px;
+  padding:12px 16px;margin:10px 0;color:var(--wrong-fg);font-size:.95rem;}
+.error-banner{background:var(--error-bg);border-left:4px solid #f59e0b;border-radius:4px;
+  padding:12px 16px;margin:10px 0;color:var(--error-fg);font-size:.9rem;line-height:1.75;}
 /* ── AI feedback ── */
-.ai-box{background:#0c1a2e;border:1px solid #1e3a5f;border-left:4px solid #3b82f6;
-  border-radius:4px;padding:16px 20px;margin:12px 0;color:#bfdbfe;line-height:1.75;}
-.ai-box strong{color:#93c5fd;}
+.ai-box{background:var(--ai-bg);border:1px solid var(--ai-border);border-left:4px solid #3b82f6;
+  border-radius:4px;padding:16px 20px;margin:12px 0;color:var(--ai-fg);line-height:1.75;}
+.ai-box strong{color:var(--ai-strong);}
 /* ── Code output ── */
-.output-box{background:#111827;border:1px solid #374151;border-radius:4px;padding:12px 16px;
-  font-family:"Fira Code","Consolas",monospace;font-size:.875rem;color:#d1d5db;
+.output-box{background:var(--out-bg);border:1px solid var(--out-border);border-radius:4px;padding:12px 16px;
+  font-family:"Fira Code","Consolas",monospace;font-size:.875rem;color:var(--out-fg);
   white-space:pre-wrap;margin:8px 0;}
 /* ── Hints ── */
-.hint-box{background:#1c1407;border-left:4px solid #d97706;border-radius:4px;
-  padding:10px 14px;color:#fde68a;font-size:.9rem;margin:6px 0;}
+.hint-box{background:var(--hint-bg);border-left:4px solid #d97706;border-radius:4px;
+  padding:10px 14px;color:var(--hint-fg);font-size:.9rem;margin:6px 0;}
 /* ── Exercise header ── */
-.ex-header{font-size:1.2rem;font-weight:600;color:#e2e8f0;margin-bottom:6px;
-  padding-bottom:8px;border-bottom:1px solid #334155;}
+.ex-header{font-size:1.2rem;font-weight:600;color:var(--text-strong);margin-bottom:6px;
+  padding-bottom:8px;border-bottom:1px solid var(--card-border);}
 /* ── Lesson sections ── */
-.lesson-section{background:#1e293b;border-radius:6px;padding:18px 22px;margin:12px 0;
-  border:1px solid #334155;line-height:1.7;}
-.example-label{font-size:.75rem;color:#64748b;font-weight:600;text-transform:uppercase;
+.lesson-section{background:var(--card-bg);border-radius:6px;padding:18px 22px;margin:12px 0;
+  border:1px solid var(--card-border);line-height:1.7;}
+.intro-box{background:var(--intro-bg);border-left:5px solid var(--intro-border);border-radius:6px;
+  padding:16px 22px;margin:8px 0 12px 0;line-height:1.7;font-size:1.02rem;}
+.intro-box, .intro-box p, .intro-box li, .intro-box strong{color:var(--intro-fg) !important;}
+.example-label{font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;
   letter-spacing:.07em;margin-bottom:4px;}
-.example-note{background:#0f2a1a;border-left:3px solid #22c55e;border-radius:3px;
-  padding:8px 12px;color:#86efac;font-size:.85rem;margin-top:6px;}
+.example-note{background:var(--note-bg);border-left:3px solid #22c55e;border-radius:3px;
+  padding:8px 12px;color:var(--note-fg);font-size:.85rem;margin-top:6px;}
 /* ── Login page ── */
-.page-title{font-size:2.4rem;font-weight:700;color:#f1f5f9;letter-spacing:-0.02em;
+.page-title{font-size:2.4rem;font-weight:700;color:var(--text-strong);letter-spacing:-0.02em;
   margin-bottom:0.25rem;}
-.page-subtitle{font-size:1rem;color:#64748b;margin-bottom:2rem;}
-.feature-card{background:#1e293b;border:1px solid #334155;border-radius:6px;
+.page-subtitle{font-size:1rem;color:var(--muted);margin-bottom:2rem;}
+.feature-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:6px;
   padding:16px;text-align:center;}
 .feature-card .fc-icon{font-size:1.4rem;margin-bottom:6px;}
-.feature-card .fc-text{color:#94a3b8;font-size:.8rem;}
+.feature-card .fc-text{color:var(--muted);font-size:.8rem;}
 /* ── Sidebar brand ── */
-.brand{font-size:1.25rem;font-weight:700;color:#f1f5f9;letter-spacing:-0.01em;line-height:1.3;}
-.brand-course{font-size:.7rem;font-weight:600;color:#3b82f6;text-transform:uppercase;
+.brand{font-size:1.25rem;font-weight:700;color:var(--text-strong);letter-spacing:-0.01em;line-height:1.3;}
+.brand-course{font-size:.7rem;font-weight:600;color:var(--accent);text-transform:uppercase;
   letter-spacing:.1em;margin-bottom:4px;}
-.brand-sub{font-size:.8rem;color:#64748b;margin-top:3px;}
+.brand-sub{font-size:.8rem;color:var(--muted);margin-top:3px;}
+.theme-tip{font-size:.75rem;color:var(--muted);line-height:1.5;margin-top:8px;}
 /* ── Section labels ── */
-.section-label{font-size:.65rem;font-weight:700;color:#475569;text-transform:uppercase;
+.section-label{font-size:.65rem;font-weight:700;color:var(--subtle);text-transform:uppercase;
   letter-spacing:.1em;margin:12px 0 6px 0;}
 /* ── Module nav active indicator ── */
-.mod-active{border-left:3px solid #2563eb;padding-left:6px;color:#93c5fd;font-weight:600;}
+.mod-active{border-left:3px solid #2563eb;padding-left:6px;color:var(--accent);font-weight:600;}
 /* ── Page header ── */
-.page-header{padding:8px 0 4px 0;border-bottom:2px solid #1e293b;margin-bottom:12px;}
-.page-header h1{font-size:1.6rem;font-weight:700;color:#f1f5f9;margin:0;line-height:1.2;}
-.page-header p{font-size:.85rem;color:#64748b;margin:4px 0 0 0;}
+.page-header{padding:8px 0 4px 0;border-bottom:2px solid var(--header-line);margin-bottom:12px;}
+.page-header h1{font-size:1.6rem;font-weight:700;color:var(--text-strong);margin:0;line-height:1.2;}
+.page-header p{font-size:.85rem;color:var(--muted);margin:4px 0 0 0;}
 /* ── Exercise picker grid ── */
-.ex-grid-label{font-size:.7rem;font-weight:700;color:#475569;text-transform:uppercase;
+.ex-grid-label{font-size:.7rem;font-weight:700;color:var(--subtle);text-transform:uppercase;
   letter-spacing:.1em;margin-bottom:8px;}
-.ex-card-done{background:#0f2d1f;border:1px solid #22c55e;border-radius:6px;
-  padding:12px;text-align:left;color:#bbf7d0;font-size:.85rem;margin-bottom:6px;}
-.ex-card-active{background:#172554;border:1px solid #3b82f6;border-radius:6px;
-  padding:12px;text-align:left;color:#bfdbfe;font-size:.85rem;margin-bottom:6px;}
-.ex-card{background:#1e293b;border:1px solid #334155;border-radius:6px;
-  padding:12px;text-align:left;color:#94a3b8;font-size:.85rem;margin-bottom:6px;}
+.ex-card-done{background:var(--correct-bg);border:1px solid #22c55e;border-radius:6px;
+  padding:12px;text-align:left;color:var(--correct-fg);font-size:.85rem;margin-bottom:6px;}
+.ex-card-active{background:var(--active-bg);border:1px solid #3b82f6;border-radius:6px;
+  padding:12px;text-align:left;color:var(--active-fg);font-size:.85rem;margin-bottom:6px;}
+.ex-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:6px;
+  padding:12px;text-align:left;color:var(--muted);font-size:.85rem;margin-bottom:6px;}
 </style>
-""", unsafe_allow_html=True)
+""".replace("__VARS__", _VARS), unsafe_allow_html=True)
 
 
 # ─── Session state ────────────────────────────────────────────────────────────
@@ -162,6 +215,7 @@ def render_login():
         st.markdown("<br>", unsafe_allow_html=True)
         name = st.text_input("Your full name:", placeholder="e.g. Jane Smith", key="name_input")
 
+        st.markdown('''<div class="theme-tip" style="text-align:center;">🌗 <strong>Light / Dark mode:</strong> click the <strong>⋮</strong> menu (top-right) → <strong>Settings</strong> → choose <em>Light</em>, <em>Dark</em> or <em>Use system setting</em>.</div>''', unsafe_allow_html=True)
         if st.button("Start Learning", width="stretch", type="primary"):
             name = name.strip()
             if not name:
@@ -270,6 +324,7 @@ def render_sidebar():
             st.warning("BioBot offline — no AI feedback", icon="⚠️")
             st.caption("Add a free Groq key above, or run: `ollama serve`")
         st.divider()
+        st.markdown('''<div class="theme-tip">🌗 <strong>Light / Dark mode:</strong> click the <strong>⋮</strong> menu (top-right) → <strong>Settings</strong> → choose <em>Light</em>, <em>Dark</em> or <em>Use system setting</em>.</div>''', unsafe_allow_html=True)
         if st.button("Log out", width="stretch"):
             st.session_state.student_name = ""; st.rerun()
 
@@ -282,8 +337,7 @@ def render_lesson(mod: dict):
         return
 
     # Intro
-    st.markdown(f"## {mod['title']}")
-    st.info(lesson["intro"])
+    st.markdown(f'<div class="intro-box">\n\n{lesson["intro"]}\n\n</div>', unsafe_allow_html=True)
     st.divider()
 
     for _si, section in enumerate(lesson["sections"]):
@@ -304,7 +358,7 @@ def render_lesson(mod: dict):
             code = st_ace(
                 value=st.session_state[ex_key],
                 language="python",
-                theme="monokai",
+                theme=ACE_THEME,
                 key=f"ace_{ex_key}",
                 height=max(120, ex["code"].count("\n") * 22 + 60),
                 font_size=13,
@@ -339,7 +393,8 @@ def render_lesson(mod: dict):
             st.markdown("")  # spacer
 
     st.divider()
-    st.info("Ready? Click the **Exercises** button below to practise what you have just learned.")
+    st.markdown('<div class="intro-box">\n\nReady? Click the **Exercises** button below to practise what you have just learned.\n\n</div>',
+                unsafe_allow_html=True)
 
 
 # ─── Visualisations ───────────────────────────────────────────────────────────
@@ -348,7 +403,7 @@ def _bar_nuc(seq, title):
     counts = [seq.upper().count(b) for b in bases]
     fig = go.Figure(go.Bar(x=bases, y=counts, marker_color=colors,
                            text=counts, textposition="outside"))
-    fig.update_layout(title=title, template="plotly_dark", height=260,
+    fig.update_layout(title=title, template=PLOTLY_TEMPLATE, height=260,
                       margin=dict(t=40,b=20,l=20,r=20), showlegend=False)
     return fig
 
@@ -358,7 +413,7 @@ def _bar_gc(seqs, labels):
                            marker_color=["#2ecc71" if v>=50 else "#e74c3c" for v in gc],
                            text=[f"{v}%" for v in gc], textposition="outside"))
     fig.update_layout(title="GC Content (%)", yaxis_title="GC %",
-                      template="plotly_dark", height=260, margin=dict(t=40,b=20,l=20,r=20))
+                      template=PLOTLY_TEMPLATE, height=260, margin=dict(t=40,b=20,l=20,r=20))
     return fig
 
 def _manhattan(snps, pvals):
@@ -370,7 +425,7 @@ def _manhattan(snps, pvals):
     fig.add_hline(y=threshold, line_dash="dash", line_color="#f39c12",
                   annotation_text="p=0.05 threshold")
     fig.update_layout(title="Mini Manhattan Plot", yaxis_title="-log10(p)",
-                      template="plotly_dark", height=280, margin=dict(t=40,b=20,l=20,r=20))
+                      template=PLOTLY_TEMPLATE, height=280, margin=dict(t=40,b=20,l=20,r=20))
     return fig
 
 VIZ_MAP = {
@@ -421,7 +476,7 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
 
     code = st_ace(
         value=st.session_state[code_key],
-        language="python", theme="monokai",
+        language="python", theme=ACE_THEME,
         key=f"ace_{ex_id}", height=220, font_size=14,
         tab_size=4, show_gutter=True, show_print_margin=False,
         auto_update=True,
@@ -811,7 +866,7 @@ def render_leaderboard():
                 marker_color="#2563eb", text=mdf["Completions"], textposition="outside",
             ))
             fig.update_layout(
-                template="plotly_dark", height=320,
+                template=PLOTLY_TEMPLATE, height=320,
                 margin=dict(t=20, b=60, l=20, r=20),
                 xaxis_tickangle=-30,
             )

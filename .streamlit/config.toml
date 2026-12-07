@@ -1,9 +1,5 @@
-[theme]
-primaryColor = "#2563eb"
-backgroundColor = "#0f172a"
-secondaryBackgroundColor = "#1e293b"
-textColor = "#e2e8f0"
-font = "sans serif"
+# No custom [theme] on purpose: Streamlit's built-in Light / Dark / System switch
+# (menu "⋮" → Settings) then works for every student. app.py adapts its own colours.
 
 [server]
 maxUploadSize = 10
