@@ -548,7 +548,7 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
             st.markdown(
                 f'<div class="error-banner">{fe}'
                 f'<br><br><details><summary>Full traceback</summary>'
-                f'<pre style="font-size:.8rem">{last["error"]}</pre></details></div>',
+                f'<pre style="font-size:.8rem">{_html.escape(last["error"])}</pre></details></div>',
                 unsafe_allow_html=True,
             )
         elif last["output"]:
