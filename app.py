@@ -26,8 +26,8 @@ st.set_page_config(
 st.markdown("""
 <style>
 /* Exercises tab: orange (top and bottom) */
-[class*="st-key-vtab_ex_"] button{background:#ea580c !important;border:1px solid #fb923c !important;color:#fff !important;font-weight:600;}
-[class*="st-key-vtab_ex_"] button:hover{background:#c2410c !important;border-color:#fdba74 !important;}
+[class*="st-key-vtab_ex_"] button{background:#9a3412 !important;border:1px solid #c2410c !important;color:#fed7aa !important;font-weight:600;}
+[class*="st-key-vtab_ex_"] button:hover{background:#7c2d12 !important;border-color:#ea580c !important;}
 /* Next Module button: green */
 .st-key-next_module button{background:#16a34a !important;border:1px solid #22c55e !important;color:#fff !important;font-weight:600;}
 .st-key-next_module button:hover{background:#15803d !important;border-color:#4ade80 !important;}
