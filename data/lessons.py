@@ -9,7 +9,7 @@ import re
 
 _NUM_MODULES = 10
 _NUM_RE = re.compile(r"^(\d+(?:\.\d+)*)\.?\s+(.*)$")
-_SKIP = {"Further Reading"}
+_SKIP = {"Further Reading", "Exercises"}
 
 # Module 7's NumPy chapter has no chapter heading in the notebook (it lives in the intro).
 _SYNTHETIC_CHAPTER = {
@@ -34,8 +34,21 @@ def _parse(heading):
     return m.group(1), m.group(2)
 
 
-def _renumber(mod_no, lesson):
-    sections = list(lesson["sections"])
+def _is_pointer(sec):
+    """Short 'go to the exercise panel' sections left over from the notebooks."""
+    return (sec["heading"].rstrip().endswith("Exercises") and not sec.get("examples")
+            and len(sec["content"]) < 500 and "```" not in sec["content"])
+
+
+def _exercise_summary(mod_no, exercises):
+    lines = [f"Put what you have learned into practice. This module has **{len(exercises)} exercises**, "
+             "each checked automatically:", ""]
+    lines += [f"- **Ex {i}:** {e['title']}" for i, e in enumerate(exercises, 1)]
+    return {"heading": "Exercises", "content": "\n".join(lines), "examples": []}
+
+
+def _renumber(mod_no, lesson, exercises=()):
+    sections = [s for s in lesson["sections"] if not _is_pointer(s)]
     mid = f"m{mod_no}"
     if mid in _SYNTHETIC_CHAPTER:
         sections.insert(0, dict(_SYNTHETIC_CHAPTER[mid]))
@@ -86,10 +99,12 @@ def _renumber(mod_no, lesson):
     intro = lesson["intro"]
     intro = re.sub(r"^# .*\n+", "", intro)                      # stray H1 from the notebook
     intro = intro.replace("**14. Data Visualization using Seaborn**", "**Data Visualization using Seaborn**")
+    if exercises:
+        new_sections.append(_exercise_summary(mod_no, exercises))   # after Further Reading
     return {"intro": intro, "sections": new_sections}
 
 
 LESSONS = {}
 for _i in range(1, _NUM_MODULES + 1):
     _m = importlib.import_module(f"data.content.m{_i}")
-    LESSONS[_m.MODULE["id"]] = _renumber(_i, _m.LESSON)
+    LESSONS[_m.MODULE["id"]] = _renumber(_i, _m.LESSON, _m.MODULE["exercises"])
