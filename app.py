@@ -39,6 +39,43 @@ IS_DARK = _theme_type() == "dark"
 ACE_THEME = "monokai" if IS_DARK else "github"
 PLOTLY_TEMPLATE = "plotly_dark" if IS_DARK else "plotly_white"
 
+TEXT_SCALES = [0.85, 1.0, 1.15, 1.3]          # index 1 (100%) is the default look
+_idx = min(max(int(st.session_state.get("text_scale_idx", 1)), 0), len(TEXT_SCALES) - 1)
+SCALE = TEXT_SCALES[_idx]
+
+
+def _r(v: float) -> str:
+    return f"{v * SCALE:.3f}rem"
+
+
+def _scaled_css() -> str:
+    """Reading sizes, multiplied by the student's chosen text scale."""
+    return f"""<style>
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] li{{font-size:{_r(1.18)};line-height:1.75;}}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] code{{font-size:{_r(1.05)};}}
+[data-testid="stMain"] [data-testid="stCode"] code, [data-testid="stMain"] [data-testid="stCode"] pre{{font-size:{_r(1.15)} !important;line-height:1.6 !important;}}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] h3{{font-size:{_r(1.7)};}}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] h2{{font-size:{_r(2.0)};}}
+.example-note{{font-size:{_r(1.08)} !important;}}
+.hint-box{{font-size:{_r(1.1)} !important;}}
+.correct-banner,.wrong-banner{{font-size:{_r(1.12)} !important;}}
+.error-banner{{font-size:{_r(1.08)} !important;}}
+.output-box{{font-size:{_r(1.1)} !important;}}
+.intro-box{{font-size:{_r(1.03)} !important;}}
+.example-label{{font-size:{_r(.88)} !important;}}
+.card-sub{{font-size:{_r(.98)} !important;}}
+.mod-pill{{font-size:{_r(.88)} !important;}}
+.ex-header{{font-size:{_r(1.4)} !important;}}
+.bb-body p,.bb-body li{{font-size:{_r(1.12)} !important;}}
+.bb-title{{font-size:{_r(1.05)} !important;}}
+[data-testid="stMain"] button p{{font-size:{_r(1.05)};}}
+</style>"""
+
+
+st.markdown(_scaled_css(), unsafe_allow_html=True)
+ACE_FONT = max(12, round(20 * SCALE))
+
 st.markdown("""
 <style>
 /* Blue accent for primary buttons / progress */
@@ -134,22 +171,20 @@ button[data-testid="stBaseButton-primary"]:hover{background:#2f5aa3 !important;b
   padding:12px;text-align:left;font-size:.85rem;margin-bottom:6px;}
 .ex-card{background:rgba(128,128,128,.10);border:1px solid rgba(128,128,128,.30);border-radius:6px;
   padding:12px;text-align:left;font-size:.85rem;margin-bottom:6px;}
-/* ── Larger reading sizes ── */
-[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
-[data-testid="stMain"] [data-testid="stMarkdownContainer"] li{font-size:1.18rem;line-height:1.75;}
-[data-testid="stMain"] [data-testid="stMarkdownContainer"] code{font-size:1.05rem;}
-[data-testid="stMain"] [data-testid="stCode"] code, [data-testid="stMain"] [data-testid="stCode"] pre{font-size:1.15rem !important;line-height:1.6 !important;}
-[data-testid="stMain"] [data-testid="stMarkdownContainer"] h3{font-size:1.7rem;}
-.example-note{font-size:1.08rem !important;}
-.hint-box{font-size:1.1rem !important;}
-.correct-banner,.wrong-banner{font-size:1.12rem !important;}
-.error-banner{font-size:1.08rem !important;}
-.ai-box{font-size:1.12rem !important;}
-.example-label{font-size:.88rem !important;}
-.card-sub{font-size:.98rem !important;}
-.mod-pill{font-size:.88rem !important;}
-.ex-header{font-size:1.4rem !important;}
-[data-testid="stMain"] button p{font-size:1.05rem;}
+/* ── BioBot colour-coded reply cards ── */
+.bb-head{font-size:1.05rem;font-weight:700;margin:14px 0 6px 0;opacity:.85;}
+.bb-card{border-radius:8px;padding:10px 16px;margin:8px 0;border:1px solid;border-left-width:6px;}
+.bb-title{font-weight:700;font-size:1.05rem;margin-bottom:2px;}
+.bb-body p{margin:4px 0;font-size:1.12rem;line-height:1.65;}
+.bb-body ul{margin:4px 0 4px 20px;padding:0;}
+.bb-body li{font-size:1.12rem;line-height:1.65;margin:2px 0;}
+.bb-body code{font-size:1.02rem;}
+.bb-amber{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.55);}
+.bb-blue{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.55);}
+.bb-green{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.55);}
+.bb-violet{background:rgba(139,92,246,.13);border-color:rgba(139,92,246,.55);}
+.bb-rose{background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.50);}
+.bb-teal{background:rgba(20,184,166,.13);border-color:rgba(20,184,166,.55);}
 </style>
 """, unsafe_allow_html=True)
 
@@ -172,11 +207,24 @@ def _init():
     for k, v in defaults.items():
         if k not in st.session_state:
             st.session_state[k] = v
-    if not st.session_state.groq_api_key:
-        try:
-            st.session_state.groq_api_key = st.secrets.get("GROQ_API_KEY", "")
-        except Exception:
-            pass
+
+
+def _secret(name: str) -> str:
+    try:
+        return str(st.secrets.get(name, "") or "")
+    except Exception:
+        return ""
+
+
+def _groq_key() -> str:
+    """The key BioBot uses: a student-entered key, else the course key from Streamlit secrets.
+    The course key is never placed in a widget, so students cannot read it from the page."""
+    return st.session_state.groq_api_key or _secret("GROQ_API_KEY")
+
+
+if _secret("GROQ_MODEL"):
+    import os as _os
+    _os.environ.setdefault("GROQ_MODEL", _secret("GROQ_MODEL"))
 
 _init()
 TOTAL_EX = sum(len(m["exercises"]) for m in MODULES)
@@ -266,6 +314,20 @@ def render_sidebar():
         st.markdown(f'<div class="section-label">Your Progress</div>', unsafe_allow_html=True)
         st.progress(pct / 100, text=f"{done} / {TOTAL_EX} exercises completed ({pct}%)")
         st.divider()
+        st.markdown('<div class="section-label">Text size</div>', unsafe_allow_html=True)
+        tc1, tc2, tc3 = st.columns([1, 1, 1])
+        if tc1.button("A−", key="txt_smaller", width="stretch", help="Smaller text",
+                      disabled=_idx == 0):
+            st.session_state.text_scale_idx = _idx - 1
+            st.rerun()
+        tc2.markdown(f"<div style='text-align:center;padding-top:6px;font-weight:600;'>"
+                     f"{int(SCALE * 100)}%</div>", unsafe_allow_html=True)
+        if tc3.button("A+", key="txt_larger", width="stretch", help="Larger text",
+                      disabled=_idx == len(TEXT_SCALES) - 1):
+            st.session_state.text_scale_idx = _idx + 1
+            st.rerun()
+        st.divider()
+
 
         # Navigation
         st.markdown('<div class="section-label">Navigation</div>', unsafe_allow_html=True)
@@ -315,18 +377,22 @@ def render_sidebar():
 
         st.divider()
         st.markdown('<div class="section-label">BioBot AI Tutor</div>', unsafe_allow_html=True)
-        api = st.text_input("Groq API Key (optional)", value=st.session_state.groq_api_key,
-                            type="password", label_visibility="visible",
-                            help="Free key at console.groq.com — uses Groq cloud (Llama 3.3 70B)")
-        if api != st.session_state.groq_api_key:
-            st.session_state.groq_api_key = api
-        if st.session_state.groq_api_key:
-            st.success("BioBot active — Groq (Llama 3.3 70B)", icon="✅")
-        elif ollama_available():
-            st.success("BioBot active — Ollama (local llama3.2)", icon="✅")
-            st.caption("Running locally via Ollama — no API key needed")
+        if _secret("GROQ_API_KEY"):
+            st.success("BioBot is active", icon="✅")
         else:
-            st.warning("BioBot offline — no AI feedback", icon="⚠️")
+            api = st.text_input("Groq API Key (optional)", value=st.session_state.groq_api_key,
+                                type="password", label_visibility="visible",
+                                help="Free key at console.groq.com — BioBot then uses Groq cloud")
+            if api != st.session_state.groq_api_key:
+                st.session_state.groq_api_key = api
+            if st.session_state.groq_api_key:
+                st.success("BioBot active — Groq", icon="✅")
+            elif ollama_available():
+                st.success("BioBot active — Ollama (local)", icon="✅")
+                st.caption("Running locally via Ollama — no API key needed")
+            else:
+                st.warning("BioBot offline — no AI feedback", icon="⚠️")
+                st.caption("Add a free Groq key above, or run: `ollama serve`")
             st.caption("Add a free Groq key above, or run: `ollama serve`")
         st.divider()
         st.markdown('''<div class="theme-tip">🌗 <strong>Light / Dark mode:</strong> click the <strong>⋮</strong> menu (top-right) → <strong>Settings</strong> → choose <em>Light</em>, <em>Dark</em> or <em>Use system setting</em>.</div>''', unsafe_allow_html=True)
@@ -335,6 +401,49 @@ def render_sidebar():
 
 
 # ─── Lesson renderer ──────────────────────────────────────────────────────────
+def _md_html(text: str) -> str:
+    """Escape BioBot text, then render `code`, **bold**, *italic* and '- ' bullet lists."""
+    out, in_list = [], False
+    for raw in text.strip().splitlines():
+        line = _html.escape(raw.strip())
+        line = re.sub(r"`([^`]+)`", r"<code>\1</code>", line)
+        line = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", line)
+        if re.match(r"^(-|\*|•)\s+", line):
+            if not in_list:
+                out.append("<ul>")
+                in_list = True
+            out.append("<li>" + re.sub(r"^(-|\*|•)\s+", "", line) + "</li>")
+            continue
+        if in_list:
+            out.append("</ul>")
+            in_list = False
+        if line:
+            out.append(f"<p>{line}</p>")
+    if in_list:
+        out.append("</ul>")
+    return "".join(out)
+
+
+def _render_biobot(text: str):
+    """Show BioBot's reply as colour-coded cards (one per section)."""
+    from utils.ai_tutor import parse_feedback
+    if text.startswith(("BioBot", "Groq error", "Ollama error")):
+        st.warning(text, icon="🤖")
+        return
+    cards = parse_feedback(text)
+    st.markdown('<div class="bb-head">🤖 BioBot says</div>', unsafe_allow_html=True)
+    if not cards:                                   # unstructured reply: still show it nicely
+        st.markdown(f'<div class="bb-card bb-blue"><div class="bb-body">{_md_html(text)}</div></div>',
+                    unsafe_allow_html=True)
+        return
+    for title, icon, colour, body in cards:
+        st.markdown(
+            f'<div class="bb-card bb-{colour}"><div class="bb-title">{icon} {title}</div>'
+            f'<div class="bb-body">{_md_html(body)}</div></div>',
+            unsafe_allow_html=True,
+        )
+
+
 def _note_html(text: str) -> str:
     """Notes are shown inside an HTML box: escape them, then render `code` and **bold**."""
     t = _html.escape(text)
@@ -418,8 +527,8 @@ def render_lesson(mod: dict):
                 language="python",
                 theme=ACE_THEME,
                 key=f"ace_{ex_key}",
-                height=max(160, (ex["code"].count("\n") + 3) * 25 + 30),
-                font_size=20,
+                height=max(int(160 * SCALE), int(((ex["code"].count("\n") + 3) * 25 + 30) * SCALE)),
+                font_size=ACE_FONT,
                 tab_size=4,
                 show_gutter=True,
                 show_print_margin=False,
@@ -512,7 +621,7 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
     ex_id = ex["id"]
     is_done = ex_id in st.session_state.completed
     attempts = st.session_state.attempts.get(ex_id, 0)
-    _ai_available = bool(st.session_state.groq_api_key) or ollama_available()
+    _ai_available = bool(_groq_key()) or ollama_available()
 
     badge = " — Completed" if is_done else ""
     st.markdown(
@@ -535,7 +644,7 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
     code = st_ace(
         value=st.session_state[code_key],
         language="python", theme=ACE_THEME,
-        key=f"ace_{ex_id}", height=300, font_size=20,
+        key=f"ace_{ex_id}", height=int(300 * SCALE), font_size=ACE_FONT,
         tab_size=4, show_gutter=True, show_print_margin=False,
         auto_update=True,
     )
@@ -571,9 +680,9 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
         if res["error"]:
             # Persist the error + AI feedback (does NOT count as an attempt)
             ai_fb = None
-            if _ai_available:
-                backend_label = "Groq" if st.session_state.groq_api_key else "Ollama (local)"
-                with st.spinner(f"BioBot is analysing your error via {backend_label}... 🤖"):
+            if True:   # rule-based feedback always works; the AI layer is added when available
+                backend_label = "Groq" if _groq_key() else "Ollama (local)"
+                with st.spinner("BioBot is analysing your code... 🤖"):
                     try:
                         ai_fb = get_feedback(
                             exercise_title=ex["title"],
@@ -584,7 +693,12 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
                             is_correct=False,
                             expected_description=ex["expected_description"],
                             topic=ex["topic"],
-                            api_key=st.session_state.groq_api_key,
+                            api_key=_groq_key(),
+                            reference_solution=ex["solution"],
+                            expected_output=ex.get("expected_output") or "",
+                            check_type=ex["check_type"],
+                            hints=ex["hints"],
+                            use_llm=_ai_available,
                         )
                     except Exception as e:
                         ai_fb = f"BioBot could not respond: {e}"
@@ -634,9 +748,9 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
 
             # AI feedback — fires whenever Groq key is set OR Ollama is running locally
             ai_fb = None
-            if _ai_available:
-                backend_label = "Groq" if st.session_state.groq_api_key else "Ollama (local)"
-                with st.spinner(f"BioBot is thinking via {backend_label}... 🤖"):
+            if True:   # rule-based feedback always works; the AI layer is added when available
+                backend_label = "Groq" if _groq_key() else "Ollama (local)"
+                with st.spinner("BioBot is checking your answer... 🤖"):
                     try:
                         ai_fb = get_feedback(
                             exercise_title=ex["title"],
@@ -647,7 +761,12 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
                             is_correct=correct,
                             expected_description=ex["expected_description"],
                             topic=ex["topic"],
-                            api_key=st.session_state.groq_api_key,
+                            api_key=_groq_key(),
+                            reference_solution=ex["solution"],
+                            expected_output=ex.get("expected_output") or "",
+                            check_type=ex["check_type"],
+                            hints=ex["hints"],
+                            use_llm=_ai_available,
                         )
                     except Exception as e:
                         ai_fb = f"BioBot is currently unavailable: {e}"
@@ -701,11 +820,7 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
             )
 
         if last.get("ai_feedback"):
-            st.markdown(
-                f'<div class="ai-box"><strong>BioBot:</strong><br><br>'
-                f'{last["ai_feedback"]}</div>',
-                unsafe_allow_html=True,
-            )
+            _render_biobot(last["ai_feedback"])
 
     # ── Hints ─────────────────────────────────────────────────────────────────
     if hint_clicked:

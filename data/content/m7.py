@@ -22,122 +22,122 @@ _MOD = [
        "import numpy as np\n\n# Write your code below\n",
        "contains", "(5, 4, 3)", "Prints (5, 4, 3)",
        ["`np.arange(60)` has 60 values; `.reshape(3, 4, 5)` makes the 3D array.",
-        "Call `.reshape(5, 4, 3)` on it (3*4*5 = 5*4*3 = 60) and print `.shape`."],
+        "Call `.reshape(...)` again with the new shape (3*4*5 = 5*4*3 = 60), then print the `.shape` attribute."],
        "import numpy as np\n\na = np.arange(60).reshape(3, 4, 5)\nb = a.reshape(5, 4, 3)\nprint(b.shape)",
        "NumPy shapes"),
     _q(2, "Numpy Exercise 2: Row maximum of a random array",
-       "Create a 2D array of shape `(3, 3)` filled with random values (seed the generator with "
-       "`np.random.seed(0)` so results are repeatable). Find the maximum of each row and print the "
-       "**number of values** in the result.",
+       "Create a 2D array `arr` of shape `(3, 3)` filled with random values (the starter code already sets "
+       "`np.random.seed(0)` so results are repeatable). Find the maximum of each **row** (store it in `row_max`) and print how many "
+       "values `row_max` contains (the **count**, not the values themselves).",
        "import numpy as np\nnp.random.seed(0)\n\n# Write your code below\n",
        "number", "3", "Prints 3 (one maximum per row)",
        ["`np.random.random((3, 3))` creates the array.",
-        "`arr.max(axis=1)` gives the maximum of each row. Print `len(...)` of it."],
+        "`arr.max(axis=1)` gives the maximum of each row (axis 1 runs across the columns). Use `len(...)` on the result."],
        "import numpy as np\nnp.random.seed(0)\n\narr = np.random.random((3, 3))\nrow_max = arr.max(axis=1)\nprint(row_max)\nprint(len(row_max))",
        "NumPy axes"),
     # ---- 13.3 indexing
     _q(3, "Numpy Exercise 3: Modify elements",
-       "Modify the array below. Add 2 to the value in the 2nd row, 2nd column. Then subtract 3 from the "
-       "value in the 1st row, 3rd column. Print the array.",
+       "Modify the array `modify_me` below: add 2 to the value in the 2nd row, 2nd column, then subtract 3 from the "
+       "value in the 1st row, 3rd column. Finally print the whole array.",
        "import numpy as np\n\nmodify_me = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\n\n# Write your code below\n",
        "exact", "[[1 2 0]\n [4 7 6]\n [7 8 9]]", "[[1 2 0] [4 7 6] [7 8 9]]",
        ["Indices start at 0: the 2nd row, 2nd column is `modify_me[1, 1]`.",
-        "Use `modify_me[1, 1] += 2` and `modify_me[0, 2] -= 3`, then `print(modify_me)`."],
+        "Use `+=` and `-=` on single elements, e.g. `modify_me[1, 1] += ...`; the 1st row, 3rd column is `[0, 2]`. Then `print(modify_me)`."],
        "import numpy as np\n\nmodify_me = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\nmodify_me[1, 1] += 2\nmodify_me[0, 2] -= 3\nprint(modify_me)",
        "NumPy indexing"),
     _q(4, "Numpy Exercise 4: Extract a column",
-       "Extract the 2nd column of the 2D array below and print it.",
+       "Extract the 2nd column of the 2D array `modify_me` below and print it.",
        "import numpy as np\n\nmodify_me = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\n\n# Write your code here\n",
        "exact", "[2 5 8]", "[2 5 8]",
-       ["Use a slice for all rows: `[:, ...]`.", "The 2nd column has index 1: `modify_me[:, 1]`."],
+       ["Use a slice for all rows: `[:, ...]`.", "The 2nd column has index 1, so the slice is `[:, 1]` after the array name."],
        "import numpy as np\n\nmodify_me = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\nprint(modify_me[:, 1])",
        "NumPy slicing"),
     _q(5, "Numpy Exercise 5: Integer array indexing",
-       "Using integer array indexing, isolate the 1st, 2nd and 3rd element of each row respectively "
-       "(i.e. the diagonal: 1st element of row 1, 2nd of row 2, 3rd of row 3) in the 2D array below. Print the result.",
+       "Using integer array indexing (two lists of indices), pick the 1st element of row 1, the 2nd element of row 2 and the 3rd element of row 3 "
+       "(the diagonal) of the 2D array `modify_me` below. Print the result.",
        "import numpy as np\n\nmodify_me = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\n\n# Write your code here\n",
        "exact", "[1 5 9]", "[1 5 9]",
        ["Pass two lists: one with the row indices and one with the column indices.",
-        "`modify_me[[0, 1, 2], [0, 1, 2]]`"],
+        "The first list holds the row indices and the second the column indices: `modify_me[[rows...], [columns...]]`."],
        "import numpy as np\n\nmodify_me = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\nprint(modify_me[[0, 1, 2], [0, 1, 2]])",
        "NumPy indexing"),
     _q(6, "Numpy Exercise 6: Mutate with integer indexing",
-       "Add 5 to the 1st, 2nd and 3rd element of each row respectively in the 2D array below, then print the array.",
+       "In the 2D array `modify_me` below, add 5 to the 1st element of row 1, the 2nd element of row 2 and the 3rd element of row 3 (the diagonal), then print the whole array.",
        "import numpy as np\n\nmodify_me = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\n\n# Write your code here\n",
        "exact", "[[ 6  2  3]\n [ 4 10  6]\n [ 7  8 14]]", "[[6 2 3] [4 10 6] [7 8 14]]",
        ["Use `np.arange(3)` for the rows and `np.array([0, 1, 2])` for the columns.",
-        "`modify_me[np.arange(3), np.array([0, 1, 2])] += 5`"],
+        "Index with the row numbers and column numbers together, then use `+= 5` on that selection."],
        "import numpy as np\n\nmodify_me = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\nmodify_me[np.arange(3), np.array([0, 1, 2])] += 5\nprint(modify_me)",
        "NumPy indexing"),
     _q(7, "Numpy Exercise 7: Boolean indexing",
-       "Print out the array of numbers that are greater than 2 **and** less than 9 in the 2D array below.",
+       "Print the 1D array of all numbers in the 2D array `modify_me` below that are greater than 2 **and** less than 9.",
        "import numpy as np\n\nmodify_me = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\n\n# Write your code here\n",
        "exact", "[3 4 5 6 7 8]", "[3 4 5 6 7 8]",
        ["Combine two conditions with `&`, each in parentheses.",
-        "`modify_me[(modify_me > 2) & (modify_me < 9)]`"],
+        "Put each condition in its own parentheses, join them with `&`, and use the result inside `modify_me[...]`."],
        "import numpy as np\n\nmodify_me = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\nprint(modify_me[(modify_me > 2) & (modify_me < 9)])",
        "NumPy boolean indexing"),
     # ---- 13.4 operations
     _q(8, "Numpy Exercise 8: Element-wise operations",
-       "There are three arrays: `a`, `b` and `c`. Print the output of the element-wise operation `a * b - c`.",
+       "There are three arrays: `a`, `b` and `c`. Print the result of the element-wise operation `a * b - c` (each element multiplied by the matching element, then the matching element of `c` subtracted).",
        "import numpy as np\n\na = np.array([[6, 4], [2, 4]])\nb = np.array([[1, 3], [8, 6]])\nc = np.array([[2, 2], [9, 3]])\n\n# Write your code below\n",
        "exact", "[[ 4 10]\n [ 7 21]]", "[[4 10] [7 21]]",
-       ["`*` between arrays is element-wise.", "`print(a * b - c)`"],
+       ["`*` between arrays is element-wise.", "Just write the expression with the array names and print it."],
        "import numpy as np\n\na = np.array([[6, 4], [2, 4]])\nb = np.array([[1, 3], [8, 6]])\nc = np.array([[2, 2], [9, 3]])\nprint(a * b - c)",
        "NumPy operations"),
     _q(9, "Numpy Exercise 9: Matrix multiplication",
-       "With the same arrays, print the output of `a.b - c` where `a.b` is the **matrix product** (dot product) of `a` and `b`.",
+       "With the same arrays, print the result of (matrix product of `a` and `b`) minus `c`. The matrix product is *not* the element-wise `*`; use `np.dot` or `@`.",
        "import numpy as np\n\na = np.array([[6, 4], [2, 4]])\nb = np.array([[1, 3], [8, 6]])\nc = np.array([[2, 2], [9, 3]])\n\n# Write your code below\n",
        "exact", "[[36 40]\n [25 27]]", "[[36 40] [25 27]]",
-       ["Use `np.dot(a, b)` (or `a @ b`) for matrix multiplication.", "`print(np.dot(a, b) - c)`"],
+       ["Use `np.dot(a, b)` (or `a @ b`) for matrix multiplication.", "Subtract `c` from the product, and print the result."],
        "import numpy as np\n\na = np.array([[6, 4], [2, 4]])\nb = np.array([[1, 3], [8, 6]])\nc = np.array([[2, 2], [9, 3]])\nprint(np.dot(a, b) - c)",
        "NumPy dot product"),
     # ---- 13.6 broadcasting
     _q(10, "Numpy Exercise 10: Broadcasting",
-       "Add the transpose of matrix `b` to vector `a` using broadcasting. Note that `b.T` has shape `(3, 4)` and "
-       "`a` has shape `(3,)`, so first reshape `a` into a column of shape `(3, 1)`. Print the result.",
+       "Add the transpose of matrix `b` (`b.T`, shape `(3, 4)`) to vector `a` (shape `(3,)`) using broadcasting. "
+       "Because `a` would be matched to the columns, first reshape `a` into a column of shape `(3, 1)`. Print the result (a 3 x 4 array).",
        "import numpy as np\n\na = np.array([4, 5, 6])\nb = np.array([[2, 6, 2], [4, 2, 4], [1, 9, 8], [2, 2, 4]])\n\n# Write your code below\n",
        "exact", "[[ 6  8  5  6]\n [11  7 14  7]\n [ 8 10 14 10]]", "3x4 matrix b.T + column a",
-       ["`a.reshape(3, 1)` turns it into a column vector.", "`print(b.T + a.reshape(3, 1))`"],
+       ["`a.reshape(3, 1)` turns it into a column vector.", "Add `b.T` and the reshaped `a`, then print."],
        "import numpy as np\n\na = np.array([4, 5, 6])\nb = np.array([[2, 6, 2], [4, 2, 4], [1, 9, 8], [2, 2, 4]])\nprint(b.T + a.reshape(3, 1))",
        "NumPy broadcasting"),
     # ---- 13.7 exercises
-    _q(11, "13.7 Exercise 1: A 3D array",
-       "Create a 3D array of shape `(2, 2, 2)` containing the 8 values 0 to 7 (`np.arange(8).reshape(2, 2, 2)`). "
-       "Access an individual element and a slice: print the element at position `[1, 0, 1]`, then the slice `[0]`.",
+    _q(11, "Numpy Exercise 11: A 3D array",
+       "Create a 3D array `arr` of shape `(2, 2, 2)` containing the 8 values 0 to 7 (`np.arange(8).reshape(2, 2, 2)`). "
+       "Use two separate `print` calls: first print the single element at position `[1, 0, 1]`, then print the slice `arr[0]` (a 2 x 2 array).",
        "import numpy as np\n\n# Write your code below\n",
        "contains", "5", "Prints 5 for element [1, 0, 1] (then the slice [[0 1] [2 3]])",
        ["Create the array with `np.arange(8).reshape(2, 2, 2)`.",
-        "Use three indices for one element: `arr[1, 0, 1]`; `arr[0]` is a 2x2 slice."],
+        "Use three indices for one element (one per dimension); `arr[0]` with a single index gives a 2 x 2 slice."],
        "import numpy as np\n\narr = np.arange(8).reshape(2, 2, 2)\nprint(arr[1, 0, 1])\nprint(arr[0])",
        "NumPy 3D arrays"),
-    _q(12, "13.7 Exercise 2: Mean of the iris features",
+    _q(12, "Numpy Exercise 12: Mean of the iris features",
        "The iris measurements (150 flowers x 4 features: sepal length, sepal width, petal length, petal width) are loaded into `X`. "
-       "Compute the mean of each feature using the `axis` argument of `np.mean`, rounded to 3 decimals. "
+       "Compute the mean of each feature (each column) using the `axis` argument of `np.mean`, round to 3 decimals with `np.round`, and print it. "
        "The result should be an array of size 4.",
-       "import numpy as np\nimport pandas as pd\n\nX = pd.read_csv(\"m7_iris.csv\").iloc[:, :4].to_numpy()\n\n# Result should be an array of size 4.\n",
+       "import numpy as np\nimport pandas as pd\n\nX = pd.read_csv(\"m7_iris.csv\").iloc[:, :4].to_numpy()\n\n# Compute the 4 column means (rounded to 3 decimals) and print them\n",
        "contains", "[5.843 3.057 3.758 1.199]", "[5.843 3.057 3.758 1.199]",
        ["Each column is a feature, so average down the rows: axis=0.",
-        "`print(np.round(np.mean(X, axis=0), 3))`"],
+        "Pass `axis=0` to `np.mean`, wrap the result in `np.round(..., 3)` and print it."],
        "import numpy as np\nimport pandas as pd\n\nX = pd.read_csv(\"m7_iris.csv\").iloc[:, :4].to_numpy()\nprint(np.round(np.mean(X, axis=0), 3))",
        "NumPy mean axis"),
     # ---- 14.4 seaborn
-    _q(13, "14.4 Exercise 1: Barplot of survivors by sex",
-       "Using the titanic dataset (`m7_titanic.csv`), plot a barplot showing the titanic survivors according to gender "
-       "(`x=\"sex\"`, `y=\"survived\"`). Then print the survival rate of women, rounded to 3 decimals.",
+    _q(13, "Seaborn Exercise 1: Barplot of survivors by sex",
+       "The titanic table is loaded as `data` (`survived` is 1 if the passenger survived, 0 if not). Plot a barplot showing the titanic survivors according to sex "
+       "(`x=\"sex\"`, `y=\"survived\"`). Then print the survival rate of women (the mean of `survived` for rows where `sex` is `\"female\"`), rounded to 3 decimals.",
        "import pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\ndata = pd.read_csv(\"m7_titanic.csv\")\n\n# Write your code below\n",
        "number", "0.742", "Plot + prints 0.742",
-       ["`sns.barplot(x=\"sex\", y=\"survived\", data=data)` draws the plot.",
-        "The bar height is the mean of `survived`: `data[data[\"sex\"] == \"female\"][\"survived\"].mean()`."],
+       ["`sns.barplot(...)` with `x`, `y` and `data` arguments draws the plot.",
+        "The bar height is the mean of `survived`. Filter the rows with `data[data[\"sex\"] == \"female\"]`, take the `\"survived\"` column, then `.mean()` and `round(..., 3)`."],
        "import pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\ndata = pd.read_csv(\"m7_titanic.csv\")\nsns.barplot(x=\"sex\", y=\"survived\", data=data)\nprint(round(data[data[\"sex\"] == \"female\"][\"survived\"].mean(), 3))",
        "Seaborn barplot"),
-    _q(14, "14.4 Exercise 2: Pointplot by class and who",
-       "Plot a pointplot using `class` as the x axis and `survived` for the y axis. Use `who` as the hue. "
-       "Then print the survival rate of first-class women (`class == \"First\"`, `who == \"woman\"`), rounded to 3 decimals.",
+    _q(14, "Seaborn Exercise 2: Pointplot by class and who",
+       "The titanic table is loaded as `data`. Plot a pointplot using `class` as the x axis and `survived` for the y axis, with `who` as the `hue` (colour groups). "
+       "Then print the survival rate (mean of `survived`) of first-class women (rows with `class == \"First\"` **and** `who == \"woman\"`), rounded to 3 decimals.",
        "import pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\ndata = pd.read_csv(\"m7_titanic.csv\")\n\n# Answer here\n",
        "number", "0.978", "Plot + prints 0.978",
-       ["`sns.pointplot(x=\"class\", y=\"survived\", hue=\"who\", data=data)`",
-        "Filter: `data[(data[\"class\"] == \"First\") & (data[\"who\"] == \"woman\")][\"survived\"].mean()`"],
+       ["Call `sns.pointplot(...)` with `x`, `y`, `hue` and `data` arguments.",
+        "Combine two conditions in parentheses with `&` to filter the rows, then take the mean of `\"survived\"` and round it."],
        "import pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\ndata = pd.read_csv(\"m7_titanic.csv\")\nsns.pointplot(x=\"class\", y=\"survived\", hue=\"who\", data=data)\nsub = data[(data[\"class\"] == \"First\") & (data[\"who\"] == \"woman\")]\nprint(round(sub[\"survived\"].mean(), 3))",
        "Seaborn pointplot"),
 ]
@@ -155,10 +155,10 @@ _NP_IMPORT = "import numpy as np\n"
 LESSON = {
     "intro": (
         "# 13. NumPy\n\n"
-        "In this session we will learn about NumPy. NumPy is a popular Python package for storing arrays of numbers "
+        "In this module we will learn about NumPy. NumPy is a popular Python package for storing arrays of numbers "
         "and performing computations on them. Not only does this often enable you to write more succinct code, it also "
         "makes the code faster, since most NumPy routines are implemented in C for speed.\n\n"
-        "Then, in **14. Data Visualization using Seaborn**, you will learn to implement different types of plots and use "
+        "Then, in **14. Data Visualization using Seaborn** (later in this module), you will learn to implement different types of plots and use "
         "Seaborn to visualize and analyze data.\n\n"
         "To use NumPy in your program, you need to import it:\n\n"
         "```python\nimport numpy as np\n```\n"
@@ -171,7 +171,7 @@ LESSON = {
                 "example, a two-dimensional array can store a matrix. Contrary to Python lists, NumPy arrays must have a "
                 "type and all elements of the array must have the same type.\n\n"
                 "The main types are `int32` (32-bit integers), `int64` (64-bit integers), `float32` (32-bit real values) "
-                "and `float64` (64-bit real values). Play with these operations and make sure you understand them well."
+                "and `float64` (64-bit real values; \"real\" means numbers with decimals). Run each example below, change the numbers, and make sure you understand the output."
             ),
             "examples": [
                 _ex("Arrays from lists", _NP_IMPORT + "\nmy_array = np.array([1, 2, 3])\nprint(my_array)\n\nmy_2d_array = np.array([[1, 2, 3], [4, 5, 6]])\nprint(my_2d_array)",
@@ -219,8 +219,8 @@ LESSON = {
                     "`swapaxes(a, 0, 1)` transposes a 2D array."),
                 _ex("Understanding axes", _NP_IMPORT + "\ntable = np.array([\n    [5, 3, 7, 1],\n    [2, 6, 7, 9],\n    [1, 1, 1, 1],\n    [4, 3, 2, 0],\n])\nprint(table.max())\nprint(table.max(axis=0))\nprint(table.max(axis=1))"),
                 _ex("Functions that create arrays", _NP_IMPORT + "\nprint(np.zeros((2, 2)))     # all zeros\nprint(np.ones((1, 2)))      # all ones\nprint(np.full((2, 2), 7))   # a constant array\nnp.random.seed(1)           # seed so the result is repeatable\nprint(np.random.random((2, 2)))   # random values"),
-                _ex("Numpy Exercise 1 and 2 (see the exercises)", _NP_IMPORT + "\na = np.arange(60).reshape(3, 4, 5)\nprint(a.shape)\nprint(a.reshape(5, 4, 3).shape)",
-                    "Practice: Numpy Exercise 1 asks you to reshape (3, 4, 5) into (5, 4, 3); Exercise 2 asks for row maxima of a random 3x3 array."),
+                _ex("Reshaping a 3D array", _NP_IMPORT + "\na = np.arange(60).reshape(3, 4, 5)\nprint(a.shape)\nprint(a.reshape(5, 4, 3).shape)",
+                    "Reshaping keeps all 60 values but changes how they are arranged. Practice: Numpy Exercise 1 asks you to reshape (3, 4, 5) into (5, 4, 3); Exercise 2 asks for row maxima of a random 3x3 array."),
             ],
         },
         {
@@ -265,7 +265,7 @@ LESSON = {
                 _ex("Element-wise addition vs a loop", _NP_IMPORT + "\narray_a = np.array([1, 2, 3])\narray_b = np.array([4, 5, 6])\nprint(array_a + array_b)\n\n# the equivalent loop\narray_out = np.zeros_like(array_a)\nfor i in range(len(array_a)):\n    array_out[i] = array_a[i] + array_b[i]\nprint(array_out)"),
                 _ex("Universal functions and dot product", _NP_IMPORT + "\narray_a = np.array([1, 2, 3])\narray_b = np.array([4, 5, 6])\nprint(np.sin(array_a))\nprint(np.dot(array_a, array_b))   # 1*4 + 2*5 + 3*6"),
                 _ex("Matrix multiplication and transpose", _NP_IMPORT + "\nnp.random.seed(0)\narray_A = np.random.rand(5, 3)\narray_B = np.random.randn(3, 4)\nprint(np.dot(array_A, array_B).shape)   # (5, 4)\nprint(array_A.T.shape)                  # (3, 5)",
-                    "Practice: Numpy Exercises 8 and 9 (element-wise product vs matrix product)."),
+                    "Practice: Numpy Exercises 8 and 9 compare the element-wise product with the matrix product."),
             ],
         },
         {
@@ -319,8 +319,8 @@ LESSON = {
                 "from complete. Check out the [NumPy reference](http://docs.scipy.org/doc/numpy/reference/) to find out much more.\n\n"
                 "The practice exercises for this module include all the **Numpy Exercises 1-10** from the sections above, plus "
                 "two final tasks:\n\n"
-                "1. Create a 3D array of shape (2, 2, 2), containing 8 values. Access individual elements and slices.\n"
-                "2. Compute the mean value of the features in the iris dataset. Hint: use the `axis` argument on `np.mean`. "
+                "1. Create a 3D array of shape (2, 2, 2), containing 8 values. Access an individual element and a slice.\n"
+                "2. Compute the mean value of each feature in the iris dataset. Hint: use the `axis` argument of `np.mean`. "
                 "The result should be an array of size 4."
             ),
             "examples": [

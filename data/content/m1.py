@@ -7,8 +7,8 @@ MODULE = {
         {
             "id": "m1_e1",
             "title": "Print your name",
-            "question": "Make a Python program that prints your name.\n\nTo make the answer checkable, print the name `Ada Lovelace` exactly.",
-            "starter_code": "# Answer here\n",
+            "question": "Write a Python program that prints a name. To make the answer checkable, print exactly `Ada Lovelace` (capital letters as shown).",
+            "starter_code": "# Write your code below\n",
             "check_type": "exact",
             "expected_output": "Ada Lovelace",
             "expected_description": "Ada Lovelace",
@@ -23,7 +23,7 @@ MODULE = {
             "id": "m1_e2",
             "title": "First and last name with a separator",
             "question": "Write a Python program that prints the first name `Ada` and the last name `Lovelace` with a ` / ` between them (so the output is `Ada / Lovelace`).\n\nStore the names in two variables, `first` and `last`, and print them.",
-            "starter_code": "first = \"Ada\"\nlast = \"Lovelace\"\n# Answer here\n",
+            "starter_code": "first = \"Ada\"\nlast = \"Lovelace\"\n# Print the names with ' / ' between them, below\n",
             "check_type": "exact",
             "expected_output": "Ada / Lovelace",
             "expected_description": "Ada / Lovelace",
@@ -38,8 +38,8 @@ MODULE = {
         {
             "id": "m1_e3",
             "title": "Store a DNA sequence",
-            "question": "Assign the DNA sequence `ATTCGAGG` to a variable called `my_dna` and print it.",
-            "starter_code": "# Answer here\n",
+            "question": "Assign the DNA sequence `ATTCGAGG` (as text) to a variable called `my_dna`, then print the variable. The output should be `ATTCGAGG`.",
+            "starter_code": "# Write your code below\n",
             "check_type": "exact",
             "expected_output": "ATTCGAGG",
             "expected_description": "ATTCGAGG",
@@ -53,14 +53,14 @@ MODULE = {
         {
             "id": "m1_e4",
             "title": "Fix the indentation",
-            "question": "The code below raises an `IndentationError`. Fix it so that it prints `Five is greater than two!`.",
+            "question": "The code in the editor raises an `IndentationError`. Fix it (keep the `if`) so that it prints `Five is greater than two!`.",
             "starter_code": "if 5 > 2:\nprint(\"Five is greater than two!\")\n",
             "check_type": "exact",
             "expected_output": "Five is greater than two!",
             "expected_description": "Five is greater than two!",
             "hints": [
                 "The line after `if ...:` must be indented.",
-                "Add four spaces before `print`.",
+                "Add four spaces at the start of the `print` line, so it sits under the `if`.",
             ],
             "solution": "if 5 > 2:\n    print(\"Five is greater than two!\")",
             "topic": "indentation",
@@ -70,16 +70,16 @@ MODULE = {
 
 LESSON = {
     "intro": (
-        "Welcome to **Python for Biologists**. In this unit we learn the programming language Python, "
-        "a fundamental tool for data science and machine learning.\n\n"
-        "**Objectives** - by the end of this unit you should be able to:\n\n"
+        "Welcome to **Python for Biologists**. In this course we learn the programming language Python, "
+        "a widely used tool for data science and machine learning.\n\n"
+        "**Objectives** - by the end of this course you should be able to:\n\n"
         "- Edit and run Python code\n"
         "- Write file-processing Python programs that produce output to the terminal and/or external files\n"
         "- Create stand-alone Python programs to process biological data\n"
         "- Know how to develop your skills in Python\n\n"
-        "**Aims** - during this unit you will learn how to:\n\n"
+        "**Aims** - during this course you will learn how to:\n\n"
         "- Create and use variables\n"
-        "- List the most common data types in Python\n"
+        "- Name the most common data types in Python\n"
         "- Use different data structures in Python\n"
         "- Use conditions to execute specific code blocks\n"
         "- Employ loops to repeat code blocks\n"
@@ -97,7 +97,7 @@ LESSON = {
                 "Guido van Rossum conceived Python in the late 1980s. It was released in 1991 at Centrum Wiskunde & Informatica (CWI) "
                 "in the Netherlands as a successor to the ABC language. He named it after the comedy show "
                 "*Monty Python's Flying Circus* (and not after the snake).\n\n"
-                "In this session you get an introduction to Python and see how learning to program can benefit your research."
+                "In this section you get an introduction to Python and see how learning to program can benefit your research."
             ),
             "examples": [],
         },
@@ -107,7 +107,7 @@ LESSON = {
                 "A programming language is a computer language programmers use to develop software programs, scripts, "
                 "or other sets of instructions for computers to execute. Although many languages share similarities, "
                 "each has its own **syntax**. Once a programmer learns the language's rules, syntax and structure, "
-                "they write the **source code** in a text editor or IDE. Then the programmer often *compiles* the code into "
+                "they write the **source code** in a text editor or IDE. Then the programmer often *compiles* (translates) the code into "
                 "machine language that the computer can understand.\n\n"
                 "Scripting languages, which do not require a compiler, use an **interpreter** to execute the script. "
                 "Python is an interpreted language."
@@ -149,13 +149,13 @@ LESSON = {
         {
             "heading": "2. Getting Started with Python",
             "content": (
-                "In this session the objective is to:\n\n"
+                "In this section the objective is to:\n\n"
                 "- learn to write very simple programs that produce output to the terminal\n"
                 "- become comfortable with editing and running Python code\n"
-                "- print/write code in Python\n"
+                "- print text with the `print()` function\n"
                 "- learn the use of quotes in Python\n"
                 "- understand the use of indentation in a code block\n\n"
-                "This session also introduces many of the technical terms we rely on in later sessions, "
+                "This section also introduces many of the technical terms we rely on later, "
                 "using tools for working with text in the context of biological sequence manipulation."
             ),
             "examples": [],
@@ -163,17 +163,15 @@ LESSON = {
         {
             "heading": "2.1 Installing Python",
             "content": (
-                "In this course you do not need to install anything: the original course runs in **Google Colab**, "
-                "a web-based interactive computing platform where you write and run Python in a notebook in your browser "
-                "(remember to *save a copy in Drive* so your changes are kept). "
-                "**Jupyter** notebooks give you the same experience on your own computer. "
-                "You can also install Python locally; the process depends on your computer:\n\n"
+                "In this course you do not need to install anything: you write and run Python in the editor in your browser. "
+                "If you later want to use Python on your own computer, you can install it (the process depends on your system), "
+                "or use **Jupyter** notebooks, which give a similar experience to this app:\n\n"
                 "- **Windows:** go to [python.org/downloads/windows](https://www.python.org/downloads/windows/), follow the link to the latest release, then download and run the installer.\n"
                 "- **macOS:** go to [python.org/downloads/mac-osx](https://www.python.org/downloads/mac-osx/), follow the link to the latest release, then download and run the installer.\n"
                 "- **Linux:** on mainstream distributions such as Ubuntu, Python is probably already installed. "
                 "To find out, open a terminal and type `python` (or `python3`). "
                 "If it is missing, install it with your package manager, e.g. `sudo apt-get install python3 idle3`.\n\n"
-                "This app runs your code for you, so you can just carry on to the next section."
+                "You can skip this for now: this app runs your code for you, so just carry on to the next section. Click **Run example** below to check which version is running."
             ),
             "examples": [
                 {
@@ -191,8 +189,8 @@ LESSON = {
         {
             "heading": "2.2.1 Printing to the Screen",
             "content": (
-                "We can display a value on the screen using the `print()` function.\n\n"
-                "Let's look at the parts of this line of code:\n\n"
+                "We can display a value on the screen using the `print()` function. Click **Run example** below to try it.\n\n"
+                "Let's look at the parts of the line `print(\"Hello World!\")`:\n\n"
                 "- The whole line is called a **statement**.\n"
                 "- `print` is the name of a **function**. It tells Python, in vague terms, what we want to do - here, print some text. "
                 "The function name is always followed by parentheses.\n"
@@ -208,9 +206,9 @@ LESSON = {
             "content": (
                 "In Python, strings are always surrounded by quotes. That is how Python tells the difference between "
                 "instructions (like the function name) and data (the thing we want to print). "
-                "We can use either single or double quotes - Python happily accepts both. The two statements below behave identically.\n\n"
+                "We can use either single or double quotes - Python happily accepts both. The two statements in the first example behave identically.\n\n"
                 "A **string** is the word we use for a bit of text in a program (a string of characters).\n\n"
-                "The `print` function can also receive several elements, and you can change the separator with `sep`."
+                "The `print` function can also receive several arguments, and you can change the separator with `sep`."
             ),
             "examples": [
                 {
@@ -238,8 +236,8 @@ LESSON = {
                 "To run a script named `test.py` from the command-line shell, first make the file executable "
                 "(Linux/macOS), then run it:\n\n"
                 "```bash\nchmod +x test.py\npython test.py\n```\n\n"
-                "**Note:** to run a shell command inside Google Colab you prefix it with an exclamation mark, e.g. `!python test.py`. "
-                "That is a Colab/Jupyter feature, not Python, so it is not runnable in this app."
+                "**Note:** in this app you cannot run shell commands or save script files; the editor simply runs your code. "
+                "The example below shows what a script file would contain."
             ),
             "examples": [
                 {
@@ -255,7 +253,7 @@ LESSON = {
                 "Just as natural language has words with fixed meaning, a programming language has predefined words called "
                 "**reserved words** or **keywords**. Each keyword has a well-defined syntax and is used to build programming logic. "
                 "Reserved words cannot be used as constants, variable names or any other identifier.\n\n"
-                "Python 3 has about 35 keywords (33 in older versions, the exact number varies slightly by version). "
+                "Python 3 has about 35 keywords (the exact number varies slightly between versions). "
                 "You can list them with `help(\"keywords\")`, or from code with the `keyword` module."
             ),
             "examples": [
@@ -272,7 +270,7 @@ LESSON = {
             "content": (
                 "Indentation refers to the spaces at the beginning of a code line. In many languages indentation is only for readability; "
                 "in Python it is very important, because Python uses indentation to indicate a **block** of code.\n\n"
-                "Python gives an error if you skip the indentation. "
+                "Python gives an error (an `IndentationError`) if you skip the indentation. "
                 "The number of spaces is up to you; the most common is four, but it must be at least one, "
                 "and you must be consistent within a block."
             ),
@@ -304,8 +302,8 @@ LESSON = {
             "heading": "2.2.6 Assigning Values to Variables",
             "content": (
                 "Assigning a value to a variable is done with the variable name, an equal sign and the value. "
-                "Note that the value `\"1234\"` below is a string (it is in quotes), not a number. "
-                "Also, a line must not start with stray spaces: that would be an indentation error."
+                "Note that the value `\"1234\"` in the second example is a string (it is in quotes), not a number. "
+                "Also, a line must not start with stray spaces: that would cause an indentation error."
             ),
             "examples": [
                 {
@@ -323,9 +321,9 @@ LESSON = {
         {
             "heading": "2.3 Exercises",
             "content": (
-                "Practice what you have learned using the exercises for this module. "
-                "In the original notebook you were asked to (1) print your name, and (2) print your first and last name with \" / \" between them. "
-                "Here they use fixed names so your answer can be checked automatically; two extra exercises cover variables and indentation."
+                "Practice what you have learned with the exercises for this module. "
+                "The first two ask you to print a name, and a first and last name with \" / \" between them. "
+                "They use fixed names so your answer can be checked automatically; two more exercises cover variables and indentation."
             ),
             "examples": [],
         },

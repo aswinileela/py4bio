@@ -6,7 +6,7 @@ MODULE = {
     "exercises": [
         {
             "id": "m8_e1", "title": "Exercise #1: Wide cities with a saint name",
-            "question": "Using the `cities` table (City name, Population, Area square miles), add a boolean column `'Is wide and has saint name'` that is True only if the city is named after a saint (starts with `San`) **and** has an area greater than 50 square miles. Print the new column as a list with `.tolist()`.\n\n**Hint:** \"San\" in Spanish means \"saint\". Combine boolean Series with `&`, not `and`.",
+            "question": "Using the `df` table in the starter code (columns `City name`, `Population`, `Area square miles`), add a boolean column `'Is wide and has saint name'` that is True only if the city is named after a saint (starts with `San`) **and** has an area greater than 50 square miles. Print the new column as a list with `.tolist()`.\n\nNote: \"San\" in Spanish means \"saint\". Combine boolean Series with `&`, not `and`.",
             "starter_code": "import pandas as pd\n\ncity_names = pd.Series(['San Francisco', 'San Jose', 'Sacramento'])\npopulation = pd.Series([852469, 1015785, 485199])\ndf = pd.DataFrame({'City name': city_names, 'Population': population})\ndf['Area square miles'] = pd.Series([46.87, 176.53, 97.92])\n\n# Your code here\n",
             "check_type": "exact", "expected_output": "[False, True, False]",
             "expected_description": "[False, True, False]",
@@ -15,16 +15,16 @@ MODULE = {
             "topic": "Manipulating data"},
         {
             "id": "m8_e2", "title": "Exercise #2: Reindex with missing labels",
-            "question": "`reindex` accepts index values that are not in the original DataFrame. Reindex the `cities` DataFrame (index 0, 1, 2) with `[0, 4, 5, 2]` and print how many `Population` values are missing (NaN) in the result.",
+            "question": "`reindex` accepts index values that are not in the original DataFrame. Reindex the DataFrame `df` (index labels 0, 1, 2) with the list `[0, 4, 5, 2]`, then print **only** one number: how many `Population` values are missing (`NaN`) in the result.",
             "starter_code": "import pandas as pd\n\ndf = pd.DataFrame({'City name': ['San Francisco', 'San Jose', 'Sacramento'],\n                   'Population': [852469, 1015785, 485199]})\n\n# Your code here\n",
             "check_type": "number", "expected_output": "2",
             "expected_description": "2 (rows 4 and 5 are new and filled with NaN)",
             "hints": ["Use `df.reindex([0, 4, 5, 2])`.", "Select the `Population` column of the result and call `.isna()`.", "Add `.sum()` to count the True values."],
-            "solution": "import pandas as pd\n\ndf = pd.DataFrame({'City name': ['San Francisco', 'San Jose', 'Sacramento'],\n                   'Population': [852469, 1015785, 485199]})\n\nnew = df.reindex([0, 4, 5, 2])\nprint(new)\nprint(new['Population'].isna().sum())\n",
+            "solution": "import pandas as pd\n\ndf = pd.DataFrame({'City name': ['San Francisco', 'San Jose', 'Sacramento'],\n                   'Population': [852469, 1015785, 485199]})\n\nnew = df.reindex([0, 4, 5, 2])\nprint(new['Population'].isna().sum())\n",
             "topic": "Indexes"},
         {
             "id": "m8_e3a", "title": "Exercise #3a: Create a DataFrame",
-            "question": "Create a DataFrame from the `sales`, `customer_account` and `city` lists (columns named `sales`, `customer_account`, `city`, in that order). Print the name of the first column.",
+            "question": "Create a DataFrame from the `sales`, `customer_account` and `city` lists (columns named `sales`, `customer_account`, `city`, in that order). Print the name of the first column (just the text, for example `sales`-style, not the whole table).",
             "starter_code": "import pandas as pd\n\nsales = [100, 130, 119, 92, 35]\ncustomer_account = ['B100', 'J101', 'X102', 'P103', 'R104']\ncity = ['BOS', 'LA', 'NYC', 'SF', 'CHI']\n\n# Your code here\n",
             "check_type": "exact", "expected_output": "sales",
             "expected_description": "sales",
@@ -33,7 +33,7 @@ MODULE = {
             "topic": "Basic concepts"},
         {
             "id": "m8_e3b", "title": "Exercise #3b: Sort by city, last customer",
-            "question": "Sort the DataFrame by `city` in descending order. Which customer account is in the last row? Print it.",
+            "question": "Sort the DataFrame `df` by `city` in descending order (Z to A). Which `customer_account` is in the last row of the sorted table? Print just that account code.",
             "starter_code": "import pandas as pd\n\ndf = pd.DataFrame({'sales': [100, 130, 119, 92, 35],\n                   'customer_account': ['B100', 'J101', 'X102', 'P103', 'R104'],\n                   'city': ['BOS', 'LA', 'NYC', 'SF', 'CHI']})\n\n# Your code here\n",
             "check_type": "exact", "expected_output": "B100",
             "expected_description": "B100",
@@ -42,7 +42,7 @@ MODULE = {
             "topic": "Sorting"},
         {
             "id": "m8_e3c", "title": "Exercise #3c: Reorder the columns",
-            "question": "Reorder the columns so that `customer_account` comes first, followed by `sales` and `city`. Print the list of column names with `list(df.columns)`.",
+            "question": "Reorder the columns of `df` so that `customer_account` comes first, followed by `sales` and `city`. Print the list of column names with `print(list(df.columns))`.",
             "starter_code": "import pandas as pd\n\ndf = pd.DataFrame({'sales': [100, 130, 119, 92, 35],\n                   'customer_account': ['B100', 'J101', 'X102', 'P103', 'R104'],\n                   'city': ['BOS', 'LA', 'NYC', 'SF', 'CHI']})\n\n# Your code here\n",
             "check_type": "exact", "expected_output": "['customer_account', 'sales', 'city']",
             "expected_description": "['customer_account', 'sales', 'city']",
@@ -51,7 +51,7 @@ MODULE = {
             "topic": "Selecting columns"},
         {
             "id": "m8_e4", "title": "Exercise: Load a CSV and look at its size",
-            "question": "Load `m8_housing.csv` (a 100-row sample of California housing data) into a DataFrame and print its `shape`.",
+            "question": "Load `m8_housing.csv` (a 100-row sample of California housing data, one row per district) into a DataFrame and print its `shape` (rows, columns).",
             "starter_code": "import pandas as pd\n\n# Your code here\n",
             "check_type": "exact", "expected_output": "(100, 9)",
             "expected_description": "(100, 9)",
@@ -60,7 +60,7 @@ MODULE = {
             "topic": "Basic concepts"},
         {
             "id": "m8_e5", "title": "Exercise: Conditional indexing",
-            "question": "In the housing table, how many districts have `housing_median_age` greater than 40? Print the count.",
+            "question": "Load `m8_housing.csv` (already done in the starter code). How many districts have `housing_median_age` greater than 40? Print the count as a single number.",
             "starter_code": "import pandas as pd\n\nhousing = pd.read_csv('m8_housing.csv')\n\n# Your code here\n",
             "check_type": "number", "expected_output": "22",
             "expected_description": "22",
@@ -69,7 +69,7 @@ MODULE = {
             "topic": "Conditional indexing"},
         {
             "id": "m8_e6", "title": "Exercise: Column statistics",
-            "question": "Print the mean of the `median_house_value` column of the housing table.",
+            "question": "Print the mean (average) of the `median_house_value` column of the housing table, in dollars.",
             "starter_code": "import pandas as pd\n\nhousing = pd.read_csv('m8_housing.csv')\n\n# Your code here\n",
             "check_type": "number", "expected_output": "254500",
             "expected_description": "254500.0",
@@ -78,7 +78,7 @@ MODULE = {
             "topic": "Manipulating data"},
         {
             "id": "m8_e7", "title": "Exercise: isna",
-            "question": "Load `m8_heart_failure.csv` (a 100-patient sample in the layout of the UCI heart failure dataset). Print the total number of missing values in the whole table.",
+            "question": "The starter code loads `m8_heart_failure.csv` (a 100-patient sample in the layout of the UCI heart failure dataset). Print the total number of missing values in the whole table.",
             "starter_code": "import pandas as pd\n\ndf = pd.read_csv('m8_heart_failure.csv')\n\n# Your code here\n",
             "check_type": "number", "expected_output": "0",
             "expected_description": "0",
@@ -96,7 +96,7 @@ MODULE = {
             "topic": "nunique"},
         {
             "id": "m8_e9", "title": "Exercise: value_counts",
-            "question": "How many patients in the heart failure table are smokers (`smoking == 1`)? Use `value_counts()` and print that count.",
+            "question": "How many patients in the heart failure table are smokers (`smoking == 1`)? Use `value_counts()` and print that single count (a number).",
             "starter_code": "import pandas as pd\n\ndf = pd.read_csv('m8_heart_failure.csv')\n\n# Your code here\n",
             "check_type": "number", "expected_output": "53",
             "expected_description": "53",
@@ -105,7 +105,7 @@ MODULE = {
             "topic": "value_counts"},
         {
             "id": "m8_e10", "title": "Exercise: groupby",
-            "question": "Group the heart failure table by `sex` and print the median `age` of the group with `sex == 1`.",
+            "question": "Group the heart failure table by `sex` and print the median `age` (in years) of the group with `sex == 1`.",
             "starter_code": "import pandas as pd\n\ndf = pd.read_csv('m8_heart_failure.csv')\n\n# Your code here\n",
             "check_type": "number", "expected_output": "69",
             "expected_description": "69.0",
@@ -116,18 +116,18 @@ MODULE = {
 }
 
 LESSON = {
-    "intro": "**Learning objectives**\n\n* Gain an introduction to the `DataFrame` and `Series` data structures of the *pandas* library\n* Access and manipulate data within a `DataFrame` and `Series`\n* Import CSV data into a *pandas* `DataFrame`\n* Index and reindex a `DataFrame`\n* Use common pandas functions to manipulate or summarise data\n\n*pandas* is a column-oriented data analysis library. It is a great tool for handling and analysing input data, and many machine learning frameworks accept *pandas* structures as input. A full introduction would span many pages, but the core concepts are fairly straightforward. See the [pandas docs](http://pandas.pydata.org/pandas-docs/stable/index.html) for a complete reference.\n\n> The Colab notebook downloads two public datasets (California housing and the UCI heart failure records). Here there is no internet access, so small 100-row sample files with the same columns are provided: `m8_housing.csv` and `m8_heart_failure.csv`. The numbers differ from the originals, but the commands are identical.",
+    "intro": "**Learning objectives**\n\n* Gain an introduction to the `DataFrame` and `Series` data structures of the *pandas* library\n* Access and manipulate data within a `DataFrame` and `Series`\n* Import CSV data into a *pandas* `DataFrame`\n* Index and reindex a `DataFrame`\n* Use common pandas functions to manipulate or summarise data\n\n*pandas* is a column-oriented data analysis library. It is a great tool for handling and analysing input data, and many machine learning frameworks accept *pandas* structures as input. A full introduction would span many pages, but the core concepts are fairly straightforward. See the [pandas docs](http://pandas.pydata.org/pandas-docs/stable/index.html) for a complete reference.\n\n> This module uses two public datasets (California housing and the UCI heart failure records). To keep things fast and offline, small 100-row sample files with the same columns are provided: `m8_housing.csv` and `m8_heart_failure.csv`. The numbers differ from the full datasets, but the commands are identical. Click **Run example** under each example to see its output.",
     "sections": [
         {"heading": "Basic Concepts",
-         "content": "The primary data structures in *pandas* are two classes:\n\n* **`DataFrame`**, which you can imagine as a relational data table, with rows and named columns.\n* **`Series`**, which is a single column. A `DataFrame` contains one or more `Series` and a name for each `Series`.\n\nThe data frame is a commonly used abstraction for data manipulation.\n\nOne way to create a `Series` is to construct a `Series` object. `DataFrame` objects can be created by passing a `dict` mapping `string` column names to their respective `Series`. If the `Series` don't match in length, missing values are filled with special NA/NaN values.",
+         "content": "The primary data structures in *pandas* are two classes:\n\n* **`DataFrame`**, which you can imagine as a spreadsheet-like table, with rows and named columns.\n* **`Series`**, which is a single column. A `DataFrame` contains one or more `Series` and a name for each `Series`.\n\nThe data frame is a commonly used abstraction for data manipulation.\n\nOne way to create a `Series` is to construct a `Series` object. `DataFrame` objects can be created by passing a `dict` mapping `string` column names to their respective `Series`. If the `Series` don't match in length, missing values are filled with special NA/NaN values.",
          "examples": [
-             {"title": "Import pandas and check the version", "code": "import pandas as pd\nprint(pd.__version__ >= '1')", "note": "The version number depends on your installation."},
+             {"title": "Import pandas and check the version", "code": "import pandas as pd\nprint(pd.__version__)", "note": "The version number depends on the installation, so yours may differ."},
              {"title": "Create a Series", "code": "import pandas as pd\nprint(pd.Series(['San Francisco', 'San Jose', 'Sacramento']))", "note": ""},
              {"title": "Create a DataFrame from Series", "code": "import pandas as pd\ncity_names = pd.Series(['San Francisco', 'San Jose', 'Sacramento'])\npopulation = pd.Series([852469, 1015785, 485199])\nprint(pd.DataFrame({'City name': city_names, 'Population': population}))", "note": ""},
-             {"title": "Load a CSV file into a DataFrame", "code": "import pandas as pd\nhousing = pd.read_csv('m8_housing.csv', sep=',')\nprint(housing)", "note": "Most of the time you load an entire file into a DataFrame. The original course read the California housing data from a URL."},
+             {"title": "Load a CSV file into a DataFrame", "code": "import pandas as pd\nhousing = pd.read_csv('m8_housing.csv', sep=',')\nprint(housing)", "note": "Most of the time you load an entire file into a DataFrame. Here the file is a small sample of the California housing data (one row per district)."},
              {"title": "describe() and head()", "code": "import pandas as pd\nhousing = pd.read_csv('m8_housing.csv')\nprint(housing.describe())\nprint(housing.head())", "note": "`DataFrame.describe` shows interesting statistics; `DataFrame.head` displays the first few records."},
              {"title": "Number of rows and shape", "code": "import pandas as pd\nhousing = pd.read_csv('m8_housing.csv')\nprint(len(housing))\nprint(housing.shape)", "note": "`len()` gives the number of rows; `.shape` gives rows and columns, similar to numpy."},
-             {"title": "Quick histogram", "code": "import pandas as pd\nimport matplotlib.pyplot as plt\nhousing = pd.read_csv('m8_housing.csv')\nhousing.hist('housing_median_age')\nplt.savefig('hist.png')", "note": "`DataFrame.hist` lets you quickly study the distribution of values in a column."},
+             {"title": "Quick histogram", "code": "import pandas as pd\nimport matplotlib.pyplot as plt\nhousing = pd.read_csv('m8_housing.csv')\nhousing.hist('housing_median_age')\nplt.show()", "note": "`DataFrame.hist` lets you quickly study the distribution of values in a column."},
          ]},
         {"heading": "Accessing Data",
          "content": "You can access `DataFrame` data using familiar Python dict/list operations.\n\n#### View the column names and index values\n\nThe index is one of the most important concepts in pandas. Each dataframe has only a single index, always available as `df.index`; if you do not supply one, a new one is made automatically. Indexes define how to access rows of the dataframe. The simplest index is the range index, but there are more complex ones like interval index, datetime index and multi index.\n\n#### Select a column by name\n\n`df['Population']` and `df.Population` are equivalent and can be used interchangeably almost always.\n\n#### Select multiple columns\n\nUse `df[columns_to_select]` where `columns_to_select` is a simple Python list. The result is another data frame.\n\n#### Select a row by index\n\nRegular selection of rows goes via its index. With a range index we can use integers, but this will not work with a datetime index for example. We can always access any row with `.iloc[i]` for some integer `i`.",
@@ -140,7 +140,7 @@ LESSON = {
              {"title": "Select a row", "code": "import pandas as pd\ndf = pd.DataFrame({'City name': ['San Francisco', 'San Jose', 'Sacramento'],\n                   'Population': [852469, 1015785, 485199]})\nprint(df.iloc[0:1])", "note": ""},
          ]},
         {"heading": "Sort Function",
-         "content": "See the documentation of [`DataFrame.sort_values`](https://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.sort_values.html).\n\n#### Sort the data by City name\n\nThere are two ways to sort: by index and by value. Sorting by value means sorting according to the values in a column.\n\nThe parameter `ascending=True` sorts in ascending order (like SQL `ASC`). Use `ascending=False` for descending order.\n\n`inplace` is very important and you should always remember it. When `inplace=True` the dataframe is modified in place, no copy is made and your previous data is lost. By default `inplace` is `False`: a copy is sorted and returned as output.",
+         "content": "See the documentation of [`DataFrame.sort_values`](https://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.sort_values.html).\n\n#### Sort the data by City name\n\nThere are two ways to sort: by index and by value. Sorting by value means sorting according to the values in a column.\n\nThe parameter `ascending=True` sorts in ascending order (A to Z, smallest to largest). Use `ascending=False` for descending order.\n\n`inplace` is very important to remember. When `inplace=True` the dataframe is modified in place, no copy is made and your previous data is lost. By default `inplace` is `False`: a copy is sorted and returned as output.",
          "examples": [
              {"title": "sort_values", "code": "import pandas as pd\ndf = pd.DataFrame({'City name': ['San Francisco', 'San Jose', 'Sacramento'],\n                   'Population': [852469, 1015785, 485199]})\ndf.sort_values('City name', inplace=True, ascending=True)\nprint(df)", "note": "Notice that the index labels travel with the rows."},
              {"title": "Without inplace", "code": "import pandas as pd\ndf = pd.DataFrame({'City name': ['San Francisco', 'San Jose', 'Sacramento'],\n                   'Population': [852469, 1015785, 485199]})\nprint(df.sort_values('Population', ascending=False))\nprint(df)", "note": "The original is unchanged."},
@@ -163,7 +163,7 @@ LESSON = {
              {"title": "Add columns to a DataFrame", "code": "import pandas as pd\ndf = pd.DataFrame({'City name': ['San Francisco', 'San Jose', 'Sacramento'],\n                   'Population': [852469, 1015785, 485199]})\ndf['Area square miles'] = pd.Series([46.87, 176.53, 97.92])\ndf['Population density'] = df['Population'] / df['Area square miles']\nprint(df)", "note": ""},
          ]},
         {"heading": "Exercise #1",
-         "content": "Modify the `cities` table by adding a boolean column that is True if and only if *both* are True: the city is named after a saint, and the city has an area greater than 50 square miles. Remember that boolean Series are combined with `&`, and that \"San\" means \"saint\" in Spanish. Solve it in the exercise `Exercise #1: Wide cities with a saint name`.",
+         "content": "Modify the `cities` table by adding a boolean column that is True if and only if *both* are True: the city is named after a saint, and the city has an area greater than 50 square miles. Remember that boolean Series are combined with `&`, and that \"San\" means \"saint\" in Spanish. Solve it in the exercise **Exercise #1: Wide cities with a saint name**.",
          "examples": [
              {"title": "Solution", "code": "import pandas as pd\ndf = pd.DataFrame({'City name': ['San Francisco', 'San Jose', 'Sacramento'],\n                   'Population': [852469, 1015785, 485199]})\ndf['Area square miles'] = pd.Series([46.87, 176.53, 97.92])\ndf['Is wide and has saint name'] = (df['Area square miles'] > 50) & df['City name'].apply(lambda name: name.startswith('San'))\nprint(df)", "note": ""}]},
         {"heading": "Indexes",
@@ -174,11 +174,11 @@ LESSON = {
              {"title": "Shuffle with reindex", "code": "import numpy as np\nimport pandas as pd\nnp.random.seed(0)\ndf = pd.DataFrame({'City name': ['San Francisco', 'San Jose', 'Sacramento'],\n                   'Population': [852469, 1015785, 485199]})\nprint(df.reindex(np.random.permutation(df.index)))", "note": "Without a seed, every run gives a different order."},
          ]},
         {"heading": "Exercise #2",
-         "content": "The `reindex` method allows index values that are not in the original `DataFrame`'s index. Try it and see what happens.\n\n**Solution:** if the input array includes values not in the original index, `reindex` adds new rows for these \"missing\" indices and fills all columns with `NaN`. This is desirable because indexes are often strings pulled from the actual data: allowing \"missing\" indices makes it easy to reindex using an external list, without sanitizing the input first.",
+         "content": "The `reindex` method allows index values that are not in the original `DataFrame`'s index. Try it and see what happens, then do the exercise below.\n\n**Explanation:** if the input array includes values not in the original index, `reindex` adds new rows for these \"missing\" indices and fills all columns with `NaN`. This is desirable because indexes are often strings pulled from the actual data: allowing \"missing\" indices makes it easy to reindex using an external list, without sanitizing the input first.",
          "examples": [
              {"title": "Solution", "code": "import pandas as pd\ndf = pd.DataFrame({'City name': ['San Francisco', 'San Jose', 'Sacramento'],\n                   'Population': [852469, 1015785, 485199]})\nprint(df.reindex([0, 4, 5, 2]))", "note": ""}]},
         {"heading": "Exercise #3",
-         "content": "**Basic Pandas concept exercises** with `sales = [100,130,119,92,35]`, `customer_account = ['B100','J101','X102','P103','R104']` and `city = ['BOS','LA','NYC','SF','CHI']`: create a DataFrame, name the first column, sort by city in descending order, find the customer in the last row, and reorder the columns with customer first. See exercises 3a, 3b and 3c.",
+         "content": "**Basic Pandas concept exercises** with `sales = [100,130,119,92,35]`, `customer_account = ['B100','J101','X102','P103','R104']` and `city = ['BOS','LA','NYC','SF','CHI']`: create a DataFrame, name the first column, sort by city in descending order, find the customer in the last row, and reorder the columns with customer first. Solve them in exercises 3a, 3b and 3c.",
          "examples": [
              {"title": "Solution overview", "code": "import pandas as pd\ndf = pd.DataFrame({'sales': [100, 130, 119, 92, 35],\n                   'customer_account': ['B100', 'J101', 'X102', 'P103', 'R104'],\n                   'city': ['BOS', 'LA', 'NYC', 'SF', 'CHI']})\nprint(df.columns[0])\ndf = df.sort_values('city', ascending=False)\nprint(df.iloc[-1]['customer_account'])\nprint(df[['customer_account', 'sales', 'city']])", "note": ""}]},
         {"heading": "Other Common Pandas Functions to Use",
@@ -188,7 +188,7 @@ LESSON = {
              {"title": "isna", "code": "import pandas as pd\ndf = pd.read_csv('m8_heart_failure.csv')\nprint(df.isna().sum())", "note": "No missing values in this dataframe."},
              {"title": "nunique", "code": "import pandas as pd\ndf = pd.read_csv('m8_heart_failure.csv')\nprint(df.nunique())", "note": ""},
              {"title": "value_counts", "code": "import pandas as pd\ndf = pd.read_csv('m8_heart_failure.csv')\nprint(df.anaemia.value_counts())", "note": ""},
-             {"title": "Write to CSV", "code": "import pandas as pd\ndf = pd.read_csv('m8_heart_failure.csv')\ndf.to_csv('new_data.csv')\nprint(pd.read_csv('new_data.csv').shape)", "note": "A new file `new_data.csv` appears in the working folder."},
+             {"title": "Write to CSV", "code": "import pandas as pd\ndf = pd.read_csv('m8_heart_failure.csv')\ndf.to_csv('new_data.csv')\nprint(pd.read_csv('new_data.csv').shape)", "note": "The file `new_data.csv` is saved in the temporary working folder of this run. Because `index=True`, the index is written as an extra first column, so the re-read table has one more column than the original."},
          ]},
         {"heading": "Groupby",
          "content": "Pandas `groupby` groups the data according to categories and applies a function to each category. It also helps aggregate data efficiently. You can calculate summary statistics for each group, or select just the statistics you are interested in with `.agg`.",
@@ -198,7 +198,7 @@ LESSON = {
              {"title": "agg", "code": "import pandas as pd\ndf = pd.read_csv('m8_heart_failure.csv')\ngk = df.groupby('sex')\nprint(gk.agg({'age': ['mean', 'median'], 'platelets': ['mean', 'median']}))", "note": ""},
          ]},
         {"heading": "set_index",
-         "content": "`set_index` sets the DataFrame index (row labels) using one or more existing columns or arrays of the correct length. The index can replace the existing index or expand on it.\n\nThe range index disappears and the `age` column becomes the index. `set_index()` does not sort the rows; apply `sort_index()` on top for that.\n\nYou can also create a **MultiIndex** from more than one column; sorting is then done in order of priority, left to right. Viewing multiple indexes in pandas is not very convenient, and with 3 or more indexes (3+ dimensional data) you need a module that handles N-dimensional data, which is introduced in the next module.",
+         "content": "`set_index` sets the DataFrame index (row labels) using one or more existing columns or arrays of the correct length. The index can replace the existing index or expand on it.\n\nThe range index disappears and the `age` column becomes the index. `set_index()` does not sort the rows; apply `sort_index()` on top for that.\n\nYou can also create a **MultiIndex** from more than one column; sorting is then done in order of priority, left to right. Viewing multiple indexes in pandas is not very convenient, and with 3 or more indexes (3+ dimensional data) you need a module that handles N-dimensional data, which is introduced in a later module.",
          "examples": [
              {"title": "Set the index to age", "code": "import pandas as pd\ndf = pd.read_csv('m8_heart_failure.csv')\nprint(df.set_index('age').head())", "note": ""},
              {"title": "Sort the index", "code": "import pandas as pd\ndf = pd.read_csv('m8_heart_failure.csv')\nprint(df.set_index('age').sort_index().head())", "note": ""},

@@ -1,4 +1,4 @@
-"""Module 3: Numbers & Arithmetic (mirrors Colab Python_3.ipynb)."""
+"""Module 3: Numbers & Arithmetic."""
 
 MODULE = {
     "id": "m3",
@@ -9,7 +9,7 @@ MODULE = {
     "exercises": [
         {
             "id": "m3_e1", "title": "Addition",
-            "question": "Add 1, 7 and 54 together and print the result.",
+            "question": "Add 1, 7 and 54 together and print the result (a single number).",
             "starter_code": "# Answer here\n",
             "check_type": "exact", "expected_output": "62", "expected_description": "output: 62",
             "hints": ["Use the `+` operator.", "`print(1 + 7 + 54)`"],
@@ -33,7 +33,7 @@ MODULE = {
         },
         {
             "id": "m3_e4", "title": "Division",
-            "question": "Divide 3 by 3 and print the result. What type is it?",
+            "question": "Divide 3 by 3 and print the result. (Notice that Python gives a float, not an int.)",
             "starter_code": "# Answer here\n",
             "check_type": "exact", "expected_output": "1.0", "expected_description": "output: 1.0",
             "hints": ["`/` always returns a float in Python 3.", "`print(3 / 3)`"],
@@ -49,8 +49,8 @@ MODULE = {
         },
         {
             "id": "m3_e6", "title": "Order of operations",
-            "question": "What do you expect `1 - 1 - 1` to be? Print what Python thinks it is. "
-                        "Then use brackets to change the behaviour so the result is `1`, and print that on a second line.",
+            "question": "Print the result of `1 - 1 - 1` on the first line. "
+                        "Then, on a second line, print an expression that uses the same numbers and operators but with brackets added so that the result is `1`.",
             "starter_code": "# Answer here\n",
             "check_type": "exact", "expected_output": "-1\n1", "expected_description": "two lines: -1 then 1",
             "hints": ["Python evaluates `-` from left to right: `(1 - 1) - 1`.",
@@ -59,7 +59,7 @@ MODULE = {
         },
         {
             "id": "m3_e7", "title": "Type conversion",
-            "question": "Convert the float `7.9` to an integer and print it. Is it rounded or truncated?",
+            "question": "Convert the float `7.9` to an integer and print it. (Notice what happens to the decimals: is 7.9 rounded to 8 or cut to 7?)",
             "starter_code": "x = 7.9\n# Answer here\n",
             "check_type": "exact", "expected_output": "7", "expected_description": "output: 7",
             "hints": ["Use `int()`.", "`print(int(x))` — `int()` drops the decimals."],
@@ -67,7 +67,7 @@ MODULE = {
         },
         {
             "id": "m3_e8", "title": "Scientific notation",
-            "question": "A bacterial culture has `2.5e6` cells. Print this number as an integer.",
+            "question": "A bacterial culture has `2.5e6` cells (2.5 × 10⁶). Convert `cells` to an integer and print it.",
             "starter_code": "cells = 2.5e6\n# Answer here\n",
             "check_type": "exact", "expected_output": "2500000", "expected_description": "output: 2500000",
             "hints": ["`e6` means times 10 to the power 6.", "`print(int(cells))`"],
@@ -75,8 +75,8 @@ MODULE = {
         },
         {
             "id": "m3_e9", "title": "Modulus and floor division",
-            "question": "A sequence has 100 bases. Codons are 3 bases long. Print the number of complete codons "
-                        "on the first line and the number of leftover bases on the second line.",
+            "question": "A sequence has `length = 100` bases and codons are 3 bases long. Using `//` and `%`, print the number of complete codons "
+                        "on the first line and the number of leftover bases on the second line (two numbers, no extra text).",
             "starter_code": "length = 100\n# Answer here\n",
             "check_type": "exact", "expected_output": "33\n1", "expected_description": "two lines: 33 then 1",
             "hints": ["`//` is floor division, `%` is the remainder.", "`print(length // 3)` and `print(length % 3)`"],
@@ -85,7 +85,7 @@ MODULE = {
         {
             "id": "m3_e10", "title": "GC content",
             "question": "A DNA fragment has 18 G, 22 C, 30 A and 30 T bases. Calculate and print its GC content as a "
-                        "percentage.",
+                        "percentage (a number between 0 and 100, for example 25.0 rather than 0.25).",
             "starter_code": "g = 18\nc = 22\na = 30\nt = 30\n# Answer here\n",
             "check_type": "number", "expected_output": "40", "expected_description": "40 (percent)",
             "hints": ["GC% = (G + C) / total * 100.", "`print((g + c) / (g + c + a + t) * 100)`"],
@@ -95,16 +95,16 @@ MODULE = {
         {
             "id": "m3_e11", "title": "Melting temperature",
             "question": "The Wallace rule estimates the melting temperature of a short primer: "
-                        "Tm = 2 × (A + T) + 4 × (G + C). Print Tm for a primer with 5 A, 4 T, 6 G and 5 C.",
+                        "Tm = 2 × (A + T) + 4 × (G + C). Print Tm (in °C) for a primer with 5 A, 4 T, 6 G and 5 C. The variables are given in the starter code.",
             "starter_code": "a, t, g, c = 5, 4, 6, 5\n# Answer here\n",
-            "check_type": "exact", "expected_output": "62", "expected_description": "output: 62",
+            "check_type": "number", "expected_output": "62", "expected_description": "62 (Tm = 2*9 + 4*11)",
             "hints": ["Use brackets to group A+T and G+C.", "`print(2 * (a + t) + 4 * (g + c))`"],
             "solution": "a, t, g, c = 5, 4, 6, 5\nprint(2 * (a + t) + 4 * (g + c))", "topic": "operator precedence",
         },
         {
             "id": "m3_e12", "title": "Math functions",
             "question": "Print the largest of 5, 10 and 25 on the first line and the square root of 64 on the second line "
-                        "(use the `math` module).",
+                        "(use `max()` and `math.sqrt()`).",
             "starter_code": "import math\n# Answer here\n",
             "check_type": "exact", "expected_output": "25\n8.0", "expected_description": "two lines: 25 then 8.0",
             "hints": ["`max()` finds the largest value.", "`math.sqrt(64)`"],
@@ -112,8 +112,8 @@ MODULE = {
         },
         {
             "id": "m3_e13", "title": "Reproducible random numbers",
-            "question": "Seed the random generator with `42`, then print `random.randrange(1, 10) >= 1`. "
-                        "(Exercises never depend on the actual random value!)",
+            "question": "Seed the random generator with `42` using `random.seed()`, then print the result of the comparison `random.randrange(1, 10) >= 1` "
+                        "(it prints `True` because the number is always at least 1; the checker never depends on the actual random value).",
             "starter_code": "import random\n# Answer here\n",
             "check_type": "exact", "expected_output": "True", "expected_description": "output: True",
             "hints": ["`random.seed(42)` fixes the sequence.",
@@ -135,7 +135,7 @@ LESSON = {
             "content": (
                 "Numbers in Python refer to the numeric data types built into the language. "
                 "By the end of this section you will be familiar with what these types look like and how to represent them.\n\n"
-                "The objectives of this session are to:\n\n"
+                "The objectives of this section are to:\n\n"
                 "- understand different numeric types in Python\n"
                 "- be able to convert a given number type\n"
                 "- understand the use of the `random` module in Python\n"
@@ -145,7 +145,7 @@ LESSON = {
         {
             "heading": "4.1 Types of Numeric in Python",
             "content": (
-                "There are two numeric types in Python:\n\n"
+                "There are two numeric types you will use most in Python:\n\n"
                 "- Integer\n"
                 "- Float\n\n"
                 "Integers (`int`) are whole numbers, positive or negative, without decimals and without length limitation. "
@@ -183,7 +183,7 @@ LESSON = {
                 "Random numbers are used in biology for sampling, bootstrapping and simulations. "
                 "Call `random.seed(n)` first to make the sequence reproducible. "
                 "You can also list all of Python's built-in modules with `help('modules')` "
-                "(in this app we show only a small excerpt below)."
+                "(the full list is very long)."
             ),
             "examples": [
                 {"title": "A random integer",
@@ -197,9 +197,9 @@ LESSON = {
         {
             "heading": "5. Arithmetic operations",
             "content": (
-                "In this session we will learn how to perform arithmetic in Python. "
+                "In this section we will learn how to perform arithmetic in Python. "
                 "Arithmetic operators perform mathematical operations such as addition, subtraction, multiplication and division.\n\n"
-                "The objectives of this session are to:\n\n"
+                "The objectives of this section are to:\n\n"
                 "- determine the order of operations\n"
                 "- use arithmetic operators in Python\n"
                 "- be able to use variables in various arithmetic operations\n"
