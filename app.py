@@ -785,12 +785,9 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
     if last:
         if last["error"]:
             fe = friendly_error(last["error"])
-            st.markdown(
-                f'<div class="error-banner">{fe}'
-                f'<br><br><details><summary>Full traceback</summary>'
-                f'<pre style="font-size:.8rem">{_html.escape(last["error"])}</pre></details></div>',
-                unsafe_allow_html=True,
-            )
+            st.error(fe)
+            with st.expander("Full traceback"):
+                st.code(last["error"], language=None)
         elif last["output"]:
             st.markdown("**Output:**")
             st.markdown(f'<div class="output-box">{_html.escape(last["output"])}</div>', unsafe_allow_html=True)
