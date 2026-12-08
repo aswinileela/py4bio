@@ -241,8 +241,25 @@ def _diagnose_error(code, error):
             fix.append("The text is not a whole number (or a decimal number), so `int()`/`float()` cannot convert it. Check the characters in it.")
         elif "not enough values" in msg or "too many values" in msg:
             fix.append("The number of variables on the left does not equal the number of values on the right.")
+        elif "cannot reshape" in msg:
+            fix.append("`reshape` needs rows x columns to equal the total number of items. Print `arr.size` and check that your new shape multiplies to that number (use -1 for one dimension to let NumPy work it out).")
+        elif "could not be broadcast" in msg or "operands could not" in msg:
+            fix.append("The two arrays have shapes that do not line up. Print `a.shape` and `b.shape`: for element-wise maths the shapes must match, or one of them must be 1 along a dimension.")
+        elif any(k in msg.lower() for k in ("same length", "does not match length", "different lengths", "conflicting sizes")):
+            fix.append("The columns or arrays you combine have different lengths. Print `len(...)` of each one: they must all be equal.")
+        elif "truth value of an array" in msg or "truth value of a series" in msg.lower() or "truth value of a dataframe" in msg.lower():
+            fix.append("An array or column holds many True/False values, but `if`/`and`/`or` needs one. Use `&` and `|` (with each condition in brackets), or `.any()` / `.all()`.")
+        elif "could not convert string to float" in msg:
+            fix.append("A text value that is not a number is being used in maths. Check the column or list for words such as 'NA' or empty entries.")
+        elif "not in list" in msg or "not found in axis" in msg:
+            fix.append("The name does not exist in the data. Print `df.columns` (or the list) and copy the spelling and capital letters exactly.")
+        elif "not a valid dimension" in msg or "dimensions" in msg and "not found" in msg or "does not have dimension" in msg:
+            fix.append("That dimension name does not exist. Print `ds.dims` (or `da.dims`) and use one of the names it lists, spelled exactly.")
         else:
             fix.append("The function received a value of the right kind but a wrong content. Check the value you pass in.")
+
+    elif et == "IndexError" and ("too many indices" in msg or "out of bounds for axis" in msg):
+        fix.append("You used an index that is outside the array. Print `arr.shape`: a 2-D array needs two indices `arr[row, col]`, and each index must be smaller than that dimension's size (counting from 0).")
 
     elif et == "IndexError":
         fix.append("Python counts from 0, so a list with 3 items has positions 0, 1 and 2. The last position is `len(x) - 1`.")
@@ -255,8 +272,11 @@ def _diagnose_error(code, error):
         guess = _close(key, lits, 0.5)
         if guess:
             dym = f"There is no key or column {_bt(key)}. Did you mean {_bt(guess)}, which appears in your code?"
+        if "not all values found in index" in (error or ""):
+            fix.append("That label does not exist in the coordinate. Print `da.x.values` (use your coordinate name) to see the labels that exist, and pick one of them.")
         fix.append(f"Check the spelling and capital letters of {_bt(key)}. Keys and column names must match exactly.")
         fix.append("For a dictionary, `my_dict.keys()` lists the keys; for a DataFrame, `df.columns` lists the columns.")
+        fix.append("For xarray, `ds.data_vars` lists the variables and `ds.coords` the coordinates. With `.sel(...)`, the label must exist in that coordinate.")
 
     elif et == "AttributeError":
         m = re.search(r"'(\w+)' object has no attribute '(\w+)'", msg)
