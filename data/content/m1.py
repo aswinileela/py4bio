@@ -303,7 +303,7 @@ LESSON = {
             "content": (
                 "Assigning a value to a variable is done with the variable name, an equal sign and the value. "
                 "Note that the value `\"1234\"` in the second example is a string (it is in quotes), not a number. "
-                "Also, a line must not start with stray spaces: that would cause an indentation error."
+                "Also, a line must not start with stray spaces: that would cause an indentation error (see the last example)."
             ),
             "examples": [
                 {
@@ -314,7 +314,13 @@ LESSON = {
                 {
                     "title": "Digits in quotes are text",
                     "code": "x = \"1234\"\nprint(x)\n",
-                    "note": "",
+                    "note": "Because of the quotes, `x` holds text, not a number.",
+                },
+                {
+                    "title": "Stray spaces at the start of a line",
+                    "code": "my_dna = \"ATTCGAGG\"\n  print(my_dna)\n",
+                    "note": "IndentationError: unexpected indent. The second line has spaces but is not inside a block.",
+                    "intentional_error": True,
                 },
             ],
         },

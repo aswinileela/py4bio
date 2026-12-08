@@ -12,7 +12,7 @@ MODULE = {
             "question": "Add 1, 7 and 54 together and print the result (a single number).",
             "starter_code": "# Answer here\n",
             "check_type": "exact", "expected_output": "62", "expected_description": "output: 62",
-            "hints": ["Use the `+` operator.", "`print(1 + 7 + 54)`"],
+            "hints": ["Use the `+` operator.", "Put the three numbers inside `print( )`, joined by `+`."],
             "solution": "print(1 + 7 + 54)", "topic": "arithmetic operators",
         },
         {
@@ -28,7 +28,7 @@ MODULE = {
             "question": "Multiply the values 632 and 78 and print the result.",
             "starter_code": "# Answer here\n",
             "check_type": "exact", "expected_output": "49296", "expected_description": "output: 49296",
-            "hints": ["Use the `*` operator.", "`print(632 * 78)`"],
+            "hints": ["Use the `*` operator.", "Put `632 * 78` inside `print( )`."],
             "solution": "print(632 * 78)", "topic": "arithmetic operators",
         },
         {
@@ -36,7 +36,7 @@ MODULE = {
             "question": "Divide 3 by 3 and print the result. (Notice that Python gives a float, not an int.)",
             "starter_code": "# Answer here\n",
             "check_type": "exact", "expected_output": "1.0", "expected_description": "output: 1.0",
-            "hints": ["`/` always returns a float in Python 3.", "`print(3 / 3)`"],
+            "hints": ["`/` always returns a float in Python 3.", "Put `3 / 3` inside `print( )`; the result prints as `1.0`."],
             "solution": "print(3 / 3)", "topic": "float division",
         },
         {
@@ -44,7 +44,7 @@ MODULE = {
             "question": "Assign the value 38 to a variable named `my_variable`, then print `my_variable` divided by 2.",
             "starter_code": "# Answer here\n",
             "check_type": "exact", "expected_output": "19.0", "expected_description": "output: 19.0",
-            "hints": ["`my_variable = 38`", "`print(my_variable / 2)`"],
+            "hints": ["`my_variable = 38`", "Divide inside print: `print(my_variable ...)` with `/ 2`."],
             "solution": "my_variable = 38\nprint(my_variable / 2)", "topic": "variables, arithmetic",
         },
         {
@@ -54,7 +54,7 @@ MODULE = {
             "starter_code": "# Answer here\n",
             "check_type": "exact", "expected_output": "-1\n1", "expected_description": "two lines: -1 then 1",
             "hints": ["Python evaluates `-` from left to right: `(1 - 1) - 1`.",
-                      "To get 1 you need `1 - (1 - 1)`.", "`print(1 - 1 - 1)` then `print(1 - (1 - 1))`"],
+                      "To get 1 you need `1 - (1 - 1)`.", "Use two `print` lines; the second one has brackets around the last `1 - 1`."],
             "solution": "print(1 - 1 - 1)\nprint(1 - (1 - 1))", "topic": "operator precedence",
         },
         {
@@ -62,7 +62,7 @@ MODULE = {
             "question": "Convert the float `7.9` to an integer and print it. (Notice what happens to the decimals: is 7.9 rounded to 8 or cut to 7?)",
             "starter_code": "x = 7.9\n# Answer here\n",
             "check_type": "exact", "expected_output": "7", "expected_description": "output: 7",
-            "hints": ["Use `int()`.", "`print(int(x))` — `int()` drops the decimals."],
+            "hints": ["Use `int()`.", "Put `x` inside `int( )` and print the result; `int()` drops the decimals."],
             "solution": "x = 7.9\nprint(int(x))", "topic": "type conversion",
         },
         {
@@ -70,7 +70,7 @@ MODULE = {
             "question": "A bacterial culture has `2.5e6` cells (2.5 × 10⁶). Convert `cells` to an integer and print it.",
             "starter_code": "cells = 2.5e6\n# Answer here\n",
             "check_type": "exact", "expected_output": "2500000", "expected_description": "output: 2500000",
-            "hints": ["`e6` means times 10 to the power 6.", "`print(int(cells))`"],
+            "hints": ["`e6` means times 10 to the power 6.", "Wrap `cells` in `int( )` inside `print( )`."],
             "solution": "cells = 2.5e6\nprint(int(cells))", "topic": "floats, scientific notation",
         },
         {
@@ -79,7 +79,7 @@ MODULE = {
                         "on the first line and the number of leftover bases on the second line (two numbers, no extra text).",
             "starter_code": "length = 100\n# Answer here\n",
             "check_type": "exact", "expected_output": "33\n1", "expected_description": "two lines: 33 then 1",
-            "hints": ["`//` is floor division, `%` is the remainder.", "`print(length // 3)` and `print(length % 3)`"],
+            "hints": ["`//` is floor division, `%` is the remainder.", "Use one `print` with `length // 3` and another with `length % 3`."],
             "solution": "length = 100\nprint(length // 3)\nprint(length % 3)", "topic": "// and %",
         },
         {
@@ -88,7 +88,7 @@ MODULE = {
                         "percentage (a number between 0 and 100, for example 25.0 rather than 0.25).",
             "starter_code": "g = 18\nc = 22\na = 30\nt = 30\n# Answer here\n",
             "check_type": "number", "expected_output": "40", "expected_description": "40 (percent)",
-            "hints": ["GC% = (G + C) / total * 100.", "`print((g + c) / (g + c + a + t) * 100)`"],
+            "hints": ["GC% = (G + C) / total * 100.", "Divide (g + c) by the total of all four bases, multiply by 100, and print it."],
             "solution": "g = 18\nc = 22\na = 30\nt = 30\nprint((g + c) / (g + c + a + t) * 100)",
             "topic": "arithmetic, GC content",
         },
@@ -98,7 +98,7 @@ MODULE = {
                         "Tm = 2 × (A + T) + 4 × (G + C). Print Tm (in °C) for a primer with 5 A, 4 T, 6 G and 5 C. The variables are given in the starter code.",
             "starter_code": "a, t, g, c = 5, 4, 6, 5\n# Answer here\n",
             "check_type": "number", "expected_output": "62", "expected_description": "62 (Tm = 2*9 + 4*11)",
-            "hints": ["Use brackets to group A+T and G+C.", "`print(2 * (a + t) + 4 * (g + c))`"],
+            "hints": ["Use brackets to group A+T and G+C.", "Tm is `2 *` the A+T group plus `4 *` the G+C group; print that."],
             "solution": "a, t, g, c = 5, 4, 6, 5\nprint(2 * (a + t) + 4 * (g + c))", "topic": "operator precedence",
         },
         {
@@ -107,17 +107,17 @@ MODULE = {
                         "(use `max()` and `math.sqrt()`).",
             "starter_code": "import math\n# Answer here\n",
             "check_type": "exact", "expected_output": "25\n8.0", "expected_description": "two lines: 25 then 8.0",
-            "hints": ["`max()` finds the largest value.", "`math.sqrt(64)`"],
+            "hints": ["`max()` finds the largest value.", "Use `print(max(...))` and `print(math.sqrt(...))` on separate lines."],
             "solution": "import math\nprint(max(5, 10, 25))\nprint(math.sqrt(64))", "topic": "math functions",
         },
         {
             "id": "m3_e13", "title": "Reproducible random numbers",
-            "question": "Seed the random generator with `42` using `random.seed()`, then print the result of the comparison `random.randrange(1, 10) >= 1` "
-                        "(it prints `True` because the number is always at least 1; the checker never depends on the actual random value).",
+            "question": "Seed the random generator with `42` using `random.seed(42)`. Then print the result of the comparison `random.randrange(1, 10) >= 1`. "
+                        "It prints `True` because the random number is always at least 1, so your output does not depend on luck.",
             "starter_code": "import random\n# Answer here\n",
             "check_type": "exact", "expected_output": "True", "expected_description": "output: True",
             "hints": ["`random.seed(42)` fixes the sequence.",
-                      "`random.seed(42)` then `print(random.randrange(1, 10) >= 1)`"],
+                      "First line: `random.seed(42)`. Second line: put the comparison inside `print( )`."],
             "solution": "import random\nrandom.seed(42)\nprint(random.randrange(1, 10) >= 1)", "topic": "random",
         },
     ],
@@ -151,7 +151,7 @@ LESSON = {
                 "Integers (`int`) are whole numbers, positive or negative, without decimals and without length limitation. "
                 "Floats (`float`) are numbers containing one or more decimals, and can be positive or negative. "
                 "We create a numerical variable by assigning a numeric value to it, and we can use `type()` to verify the type.\n\n"
-                "Floats can also be scientific numbers with an `e` to indicate the power of 10."
+                "Floats can also be written in scientific notation, with an `e` to indicate the power of 10 (`6E4` means 6 × 10⁴)"
             ),
             "examples": [
                 {"title": "Integers and floats",
@@ -180,6 +180,7 @@ LESSON = {
             "heading": "4.3 Random numbers",
             "content": (
                 "Python has a built-in module called `random` that can be used to make random numbers. "
+                "A module is a collection of ready-made tools; you load it with `import random` and then use it as `random.something()`. "
                 "Random numbers are used in biology for sampling, bootstrapping and simulations. "
                 "Call `random.seed(n)` first to make the sequence reproducible. "
                 "You can also list all of Python's built-in modules with `help('modules')` "
@@ -257,7 +258,7 @@ LESSON = {
                  "note": "`log10` is handy for dilution series and pH."},
                 {"title": "Melting temperature (Wallace rule)",
                  "code": "primer = \"ATGCGTACGTTAGC\"\nat = primer.count(\"A\") + primer.count(\"T\")\ngc = primer.count(\"G\") + primer.count(\"C\")\nprint(2 * at + 4 * gc)",
-                 "note": "Tm ≈ 2(A+T) + 4(G+C) °C for short oligos."},
+                 "note": "Tm ≈ 2(A+T) + 4(G+C) °C for short oligos. `.count()` counts how many times a letter appears in a string; this primer has 7 A/T and 7 G/C, so Tm = 14 + 28 = 42 °C."},
             ],
         },
         {

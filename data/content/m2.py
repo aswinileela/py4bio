@@ -19,21 +19,21 @@ MODULE = {
          "hints": ["`len(...)` returns the number of characters.", "Wrap it in `print()`: `print(len(x))`."],
          "solution": 'x = "Python for Biologist"\nprint(len(x))\n', "topic": "strings"},
         {"id": "m2_e2", "title": "First character",
-         "question": "Get the first character of the string `txt` and print it.",
+         "question": "Get the first character of the string `txt` and print it. (Your output should be a single letter.)",
          "starter_code": TXT + "\n# Answer here\n",
          "check_type": "exact", "expected_output": "P",
          "expected_description": "The letter P",
          "hints": ["Python counts from zero.", "Use square brackets: `txt[0]`."],
          "solution": TXT + "\nprint(txt[0])\n", "topic": "strings"},
         {"id": "m2_e3", "title": "Slicing out 'Bio'",
-         "question": "Get the characters from index 11 to index 14 (`Bio`) and print them.",
+         "question": "Get the characters from index 11 up to, but not including, index 14 (the word `Bio`) and print them.",
          "starter_code": TXT + "\n# Answer here\n",
          "check_type": "exact", "expected_output": "Bio",
          "expected_description": "Bio",
          "hints": ["Slicing is `txt[start:end]`, and `end` is not included.", "Index 11 is `B`, so you need `txt[11:14]`."],
          "solution": TXT + "\nprint(txt[11:14])\n", "topic": "strings"},
         {"id": "m2_e4", "title": "Upper case",
-         "question": "Convert the value of `txt` to upper case and print it.",
+         "question": "Convert the string `txt` to upper case and print the result.",
          "starter_code": TXT + "\n# Answer here\n",
          "check_type": "exact", "expected_output": "PYTHON FOR BIOLOGIST",
          "expected_description": "PYTHON FOR BIOLOGIST",
@@ -46,19 +46,19 @@ MODULE = {
          "expected_description": "Lython for Biologist",
          "hints": ["Use the `replace()` method with two arguments (old, new).", '`txt.replace("P", "L")`'],
          "solution": TXT + '\nprint(txt.replace("P", "L"))\n', "topic": "strings"},
-        {"id": "m2_e6", "title": "3.6.2 Calculating AT content",
-         "question": ("Calculate the AT content of this DNA sequence and print it as a fraction (0 to 1):\n\n"
+        {"id": "m2_e6", "title": "Calculating AT content",
+         "question": ("Calculate the AT content (the fraction of bases that are A or T) of this DNA sequence, using the variable `DNA` in the editor. Print it as a fraction between 0 and 1, not as a percentage:\n\n"
                       "`" + DNA1 + "`\n\n"
-                      "Hint: you can use normal mathematical symbols like `+`, `-`, `*`, `/` and parentheses."),
+                      "You can use the usual maths symbols `+`, `-`, `*`, `/` and parentheses."),
          "starter_code": 'DNA = "' + DNA1 + '"\n# Answer here\n',
          "check_type": "number", "expected_output": "0.685185",
          "expected_description": "About 0.685 (68.5 %)",
          "hints": ["Count the A's and T's with `count()`.", "AT content = (A + T) / `len(DNA)`.",
-                   'print((DNA.count("A") + DNA.count("T")) / len(DNA))'],
+                   'Add the two counts inside parentheses first, then divide: `(... + ...) / len(DNA)`, and print the result.'],
          "solution": 'DNA = "' + DNA1 + '"\nprint((DNA.count("A") + DNA.count("T")) / len(DNA))\n', "topic": "strings"},
-        {"id": "m2_e7", "title": "3.6.3 Complementing DNA",
-         "question": ("Get the complement of this sequence and print it:\n\n`" + DNA1 + "`\n\n"
-                      "Hint: you will have to make four separate `replace` calls: A with T, T with A, C with G, and G with C. "
+        {"id": "m2_e7", "title": "Complementing DNA",
+         "question": ("Get the complement of the sequence in `DNA` (A pairs with T, C pairs with G) and print it, in upper case:\n\n`" + DNA1 + "`\n\n"
+                      "You will need four separate `replace` calls: A with T, T with A, C with G, and G with C. "
                       "Beware: if you replace A with T and then T with A, you undo your work! "
                       "Replace into lower case first, then convert to upper case at the end."),
          "starter_code": 'DNA = "' + DNA1 + '"\n# Answer here\n',
@@ -66,10 +66,10 @@ MODULE = {
          "expected_description": "The complementary strand",
          "hints": ['Do `DNA.replace("A", "t")` first (lower case marks the already-changed bases).',
                    "Chain four replaces, then call `.upper()`.",
-                   'DNA.replace("A","t").replace("T","a").replace("C","g").replace("G","c").upper()'],
+                   'The order is: A to t, T to a, C to g, G to c, then `.upper()` on the end. Wrap everything in `print()`.'],
          "solution": 'DNA = "' + DNA1 + '"\nprint(DNA.replace("A", "t").replace("T", "a").replace("C", "g").replace("G", "c").upper())\n',
          "topic": "strings"},
-        {"id": "m2_e8", "title": "3.6.4 Restriction fragment lengths",
+        {"id": "m2_e8", "title": "Restriction fragment lengths",
          "question": ("The DNA sequence below contains a recognition site for the EcoRI restriction enzyme, which cuts at the motif "
                       "`G*AATTC` (the cut is after the G).\n\n`" + DNA2 + "`\n\n"
                       "Calculate the sizes of the two fragments produced. Print the **first** fragment length, then the second, each on its own line."),
@@ -81,10 +81,10 @@ MODULE = {
                    "Fragment 1 = `len(DNA[:cut])`, fragment 2 = `len(DNA[cut:])`."],
          "solution": 'DNA = "' + DNA2 + '"\ncut = DNA.find("GAATTC") + 1\nprint(len(DNA[:cut]))\nprint(len(DNA[cut:]))\n',
          "topic": "strings"},
-        {"id": "m2_e9", "title": "3.6.5 Splicing out introns",
-         "question": ("The DNA below is made of two exons and an intron. The first exon runs from the start to the 63rd character, "
-                      "and the second exon from the 91st character to the end.\n\n`" + DNA3 + "`\n\n"
-                      "Print the coding regions (exon 1 joined to exon 2)."),
+        {"id": "m2_e9", "title": "Splicing out introns",
+         "question": ("The DNA below is made of two exons and an intron. The first exon runs from the 1st to the 63rd character (counting from 1), "
+                      "and the second exon from the 91st character to the end; the intron is in between.\n\n`" + DNA3 + "`\n\n"
+                      "Use the variable `DNA` to print the coding region: exon 1 joined directly to exon 2, with the intron removed."),
          "starter_code": 'DNA = (\n    "' + DNA3[:61] + '"\n    "' + DNA3[61:118] + '"\n    "' + DNA3[118:] + '"\n)\n# Answer here\n',
          "check_type": "exact", "expected_output": DNA3[:63] + DNA3[90:],
          "expected_description": "Exon 1 + exon 2 concatenated",
@@ -97,11 +97,11 @@ MODULE = {
 
 LESSON = {
     "intro": (
-        "# 3. Python the Basic\n\n"
-        "In this session, core Python concepts will be introduced. The objective of this session is to:\n\n"
-        "* be able to identify the different data types in Python\n"
-        "* understand variables and learn to assign values to variables\n"
-        "* understand strings and learn how to manipulate them\n"
+        "# Python Basics\n\n"
+        "In this module, core Python concepts are introduced. By the end of it you will be able to:\n\n"
+        "* identify the different data types in Python\n"
+        "* understand variables and assign values to them\n"
+        "* understand strings and manipulate them\n"
     ),
     "sections": [
         {"heading": "3.1 Data Types in Python",
@@ -123,16 +123,16 @@ LESSON = {
              "Rules for Python variables:\n\n"
              "* A variable name must start with a letter or the underscore character\n"
              "* A variable name cannot start with a number\n"
-             "* A variable name can only contain alpha-numeric characters and underscores (A-z, 0-9, and `_`)\n"
+             "* A variable name can only contain alpha-numeric characters and underscores (`A-Z`, `a-z`, `0-9` and `_`)\n"
              "* Variable names are case-sensitive (`age`, `Age` and `AGE` are three different variables)\n\n"
              "Legal variable names examples:"),
          "examples": [
              {"title": "Legal variable names",
               "code": 'myvar = "John"\nmy_var = "John"\n_my_var = "John"\nmyVar = "John"\nMYVAR = "John"\nmyvar2 = "John"\nprint("All legal!")',
               "note": ""},
-             {"title": "Illegal: starts with a number", "code": '2myvar = "John"', "note": "SyntaxError: invalid decimal literal.", "intentional_error": True},
+             {"title": "Illegal: starts with a number", "code": '2myvar = "John"', "note": "SyntaxError: a name cannot start with a digit (the exact message depends on your Python version).", "intentional_error": True},
              {"title": "Illegal: contains a hyphen", "code": 'my-var = "John"', "note": "SyntaxError: Python reads the hyphen as minus.", "intentional_error": True},
-             {"title": "Illegal: contains a space", "code": 'my var = "John"', "note": "SyntaxError.", "intentional_error": True}]},
+             {"title": "Illegal: contains a space", "code": 'my var = "John"', "note": "SyntaxError: Python sees `my` and `var` as two separate things, so names cannot contain spaces. Use an underscore instead.", "intentional_error": True}]},
         {"heading": "3.3 Assigning Values to Variables",
          "content": (
              "Assigning a value to a variable is done with the variable name followed by an equal sign and the value:"),
@@ -146,7 +146,7 @@ LESSON = {
              {"title": "One value to multiple variables", "code": 'x = y = z = "Orange"\nprint(x)\nprint(y)\nprint(z)', "note": ""},
              {"title": "Unpack a collection",
               "code": 'fruits = ["apple", "banana", "cherry"]\nx, y, z = fruits\nprint(x)\nprint(y)\nprint(z)',
-              "note": "If you have a collection of values in a list, tuple etc., Python allows you to extract the values into variables. This is called *unpacking*."}]},
+              "note": "A list (we meet lists properly later) is a collection of values in square brackets. If you have a collection of values in a list, tuple etc., Python allows you to extract the values into variables. This is called *unpacking*."}]},
         {"heading": "3.4 Use of Comments",
          "content": (
              "Occasionally, we want to write some text in a program that is for humans to read, rather than for the computer to execute. "
@@ -212,13 +212,13 @@ LESSON = {
               "code": 'my_dna = "AATCGATTA"\nprint(my_dna[0])\nprint(my_dna[-1])\nprint(my_dna[:3])\nprint(my_dna[3:])', "note": "Negative indexes count from the end."}]},
         {"heading": "3.5.9 Splitting a String",
          "content": (
-             "We can use the `split()` method to split a string. This method recognizes a separator (comma, tab, space etc.) to split a string into substrings and returns a list. "
+             "We can use the `split()` method to split a string. This method recognizes a separator (comma, tab, space etc.) to split a string into substrings and returns a list (a collection of values written in square brackets, covered in a later module). "
              "The separator is passed to `split()` as an argument. Below we split different genes which are separated by commas:"),
          "examples": [{"title": "split()", "code": 'my_gene = "BRCA2,HBB,TNF,CCR5"\nprint(my_gene.split(","))', "note": ""}]},
         {"heading": "3.6 Exercises",
          "content": (
-             "The exercises for this module (3.6.1 String Exercises, 3.6.2 Calculating AT content, 3.6.3 Complementing DNA, "
-             "3.6.4 Restriction fragment lengths and 3.6.5 Splicing out introns) are in the exercise section."),
+             "Time to practise! This module has nine exercises: string basics, calculating AT content, complementing DNA, "
+             "restriction fragment lengths and splicing out introns. Open the exercise section to try them."),
          "examples": []},
         {"heading": "Further Reading",
          "content": (
