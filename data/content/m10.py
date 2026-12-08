@@ -269,7 +269,7 @@ MODULE = {
                         "(continent, then the proportion rounded to 3 decimals). Does your observation fit the literature?",
             "starter_code": LOAD_PHENO + "\n# Your code here\n",
             "check_type": "contains",
-            "expected_output": "AFR 0.625",
+            "expected_output": "AFR 0.625\nAMR 0.2\nEAS 0.875\nEUR 0.02\nSAS 0.371",
             "expected_description": "One line per continent, e.g. `AFR 0.625`, `AMR 0.2`, `EAS 0.875`, `EUR 0.02`, `SAS 0.371`.",
             "hints": ["Loop over `sorted(set(df[\"Continent\"]))`.",
                       "For each continent: `sub = df[df[\"Continent\"] == cont]` and then the proportion of `sub[\"HydrogenTest\"] > 20`.",
@@ -382,8 +382,8 @@ MODULE = {
                         "in the form `EUR 0.66` (rounded to 2 decimals). Use `ds.call_dosage`.",
             "starter_code": UPTO_LR + "\n# Your code here\n",
             "check_type": "contains",
-            "expected_output": "EUR 0.66",
-            "expected_description": "Lines like `AFR 0.27`, `AMR 0.4`, `EAS 0.27`, `EUR 0.66`, `SAS 0.45` (EUR is 0.66).",
+            "expected_output": "AFR 0.27\nAMR 0.4\nEAS 0.27\nEUR 0.66\nSAS 0.45",
+            "expected_description": "Five lines: `AFR 0.27`, `AMR 0.4`, `EAS 0.27`, `EUR 0.66`, `SAS 0.45`.",
             "hints": ["Select the SNP: `snp = ds.sel(variants=(ds.variant_id == \"rs4988235\")).squeeze()` or find its index with `list(ds.variant_id.values).index(...)`.",
                       "For each continent keep the samples with that `Continent`, then take the mean of the dosage (ignoring NaN) divided by 2.",
                       "`print(cont, round(freq, 2))`"],
@@ -737,7 +737,7 @@ LESSON = {
                 ">= 4 and call rate >= 0.97:\n\n"
                 "```python\n"
                 "ds = ds.sel(samples=((ds.sample_dp_mean >= 4) & (ds.sample_call_rate >= 0.97)))\n"
-                "print(f\"After filter, {len(ds.samples)}/284 samples remain.\")\n"
+                "print(f\"After filter, {len(ds.samples)}/200 samples remain.\")\n"
                 "```"
             ),
             "examples": [
@@ -765,7 +765,7 @@ LESSON = {
                 "`variant_call_rate`, `variant_allele_frequency` and more. We compute call rate and mean depth per **variant** over the "
                 "(remaining) samples, look at their histograms, and plot them against each other.\n\n"
                 "**Exercise 4** asks you to repeat the same QC procedure on the variant dimension: print the same plots as for samples and "
-                "filter out variants that have **dp_mean < 3 and call_rate < 0.90** (variants failing the depth or the call-rate criterion "
+                "filter out variants that have **dp_mean < 3 or call_rate < 0.90** (variants failing either the depth or the call-rate criterion "
                 "are removed). The exercise below checks the number of variants that remain."
             ),
             "examples": [

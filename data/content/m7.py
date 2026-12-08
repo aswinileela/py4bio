@@ -20,20 +20,19 @@ _MOD = [
        "Create a 3D array of shape `(3, 4, 5)` (use `np.arange(60)`) and then reshape it into `(5, 4, 3)`. "
        "Print the shape of the reshaped array.",
        "import numpy as np\n\n# Write your code below\n",
-       "contains", "(5, 4, 3)", "Prints (5, 4, 3)",
+       "exact", "(5, 4, 3)", "Prints only (5, 4, 3)",
        ["`np.arange(60)` has 60 values; `.reshape(3, 4, 5)` makes the 3D array.",
         "Call `.reshape(...)` again with the new shape (3*4*5 = 5*4*3 = 60), then print the `.shape` attribute."],
        "import numpy as np\n\na = np.arange(60).reshape(3, 4, 5)\nb = a.reshape(5, 4, 3)\nprint(b.shape)",
        "NumPy shapes"),
     _q(2, "Numpy Exercise 2: Row maximum of a random array",
        "Create a 2D array `arr` of shape `(3, 3)` filled with random values (the starter code already sets "
-       "`np.random.seed(0)` so results are repeatable). Find the maximum of each **row** (store it in `row_max`) and print how many "
-       "values `row_max` contains (the **count**, not the values themselves).",
+       "`np.random.seed(0)` so results are repeatable). Find the maximum of each **row** (store it in `row_max`), round it to 3 decimals with `np.round` and print it.",
        "import numpy as np\nnp.random.seed(0)\n\n# Write your code below\n",
-       "number", "3", "Prints 3 (one maximum per row)",
+       "contains", "[0.715 0.646 0.964]", "Prints [0.715 0.646 0.964] (one maximum per row)",
        ["`np.random.random((3, 3))` creates the array.",
-        "`arr.max(axis=1)` gives the maximum of each row (axis 1 runs across the columns). Use `len(...)` on the result."],
-       "import numpy as np\nnp.random.seed(0)\n\narr = np.random.random((3, 3))\nrow_max = arr.max(axis=1)\nprint(row_max)\nprint(len(row_max))",
+        "`arr.max(axis=...)` gives one maximum per row or per column; axis 1 runs across the columns. Finish with `np.round(row_max, 3)` inside `print`."],
+       "import numpy as np\nnp.random.seed(0)\n\narr = np.random.random((3, 3))\nrow_max = arr.max(axis=1)\nprint(np.round(row_max, 3))",
        "NumPy axes"),
     # ---- 13.3 indexing
     _q(3, "Numpy Exercise 3: Modify elements",
@@ -95,7 +94,7 @@ _MOD = [
     # ---- 13.6 broadcasting
     _q(10, "Numpy Exercise 10: Broadcasting",
        "Add the transpose of matrix `b` (`b.T`, shape `(3, 4)`) to vector `a` (shape `(3,)`) using broadcasting. "
-       "Because `a` would be matched to the columns, first reshape `a` into a column of shape `(3, 1)`. Print the result (a 3 x 4 array).",
+       "Broadcasting lines shapes up from the right, so `a` of shape `(3,)` would be matched against the 4 columns and fail. First reshape `a` into a column of shape `(3, 1)`. Print the result (a 3 x 4 array).",
        "import numpy as np\n\na = np.array([4, 5, 6])\nb = np.array([[2, 6, 2], [4, 2, 4], [1, 9, 8], [2, 2, 4]])\n\n# Write your code below\n",
        "exact", "[[ 6  8  5  6]\n [11  7 14  7]\n [ 8 10 14 10]]", "3x4 matrix b.T + column a",
        ["`a.reshape(3, 1)` turns it into a column vector.", "Add `b.T` and the reshaped `a`, then print."],
@@ -106,7 +105,7 @@ _MOD = [
        "Create a 3D array `arr` of shape `(2, 2, 2)` containing the 8 values 0 to 7 (`np.arange(8).reshape(2, 2, 2)`). "
        "Use two separate `print` calls: first print the single element at position `[1, 0, 1]`, then print the slice `arr[0]` (a 2 x 2 array).",
        "import numpy as np\n\n# Write your code below\n",
-       "contains", "5", "Prints 5 for element [1, 0, 1] (then the slice [[0 1] [2 3]])",
+       "exact", "5\n[[0 1]\n [2 3]]", "Prints 5, then the slice [[0 1] [2 3]]",
        ["Create the array with `np.arange(8).reshape(2, 2, 2)`.",
         "Use three indices for one element (one per dimension); `arr[0]` with a single index gives a 2 x 2 slice."],
        "import numpy as np\n\narr = np.arange(8).reshape(2, 2, 2)\nprint(arr[1, 0, 1])\nprint(arr[0])",

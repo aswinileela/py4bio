@@ -10,11 +10,11 @@ MODULE = {
             "question": "Write a script to open the myDNA FASTA file (`m6_myDNA.fasta`) and print its content.",
             "starter_code": "# Answer here\nmydna = open(\"m6_myDNA.fasta\", \"r\")\n",
             "check_type": "contains",
-            "expected_output": "GATTACAGATTACAGATTACA",
-            "expected_description": "The whole file printed, ending with the sequence GATTACAGATTACAGATTACA",
+            "expected_output": ">seq1 human_insulin_fragment\nATGGCCCTGTGGATGCGCCTCCTGCCCCTGCTGGCGCTGCTGGCC\nCTCTGGGGACCTGACCCAGCC\n>seq2 gfp_fragment\nATGAGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTT\n>seq3 test_sequence\nGATTACAGATTACAGATTACA",
+            "expected_description": "The whole file printed: all three identifier lines and all their sequence lines, ending with GATTACAGATTACAGATTACA",
             "hints": [
-                "Use the read() method on the file object.",
-                "Store the result of read() in a variable, then print that variable (not the file object).",
+                "A file object has a method that returns the whole text of the file as one string.",
+                "The method is read(). Store its result in a variable, then print that variable (not the file object).",
             ],
             "solution": "mydna = open(\"m6_myDNA.fasta\", \"r\")\nread_contents = mydna.read()\nprint(read_contents)\n",
             "topic": "File management",
@@ -29,8 +29,8 @@ MODULE = {
             "expected_description": "The three identifier lines, one per line",
             "hints": [
                 "Loop over the file object: each line is a string.",
-                "Use line.startswith(\">\") in an if statement.",
-                "print(line.strip()) removes the trailing newline.",
+                "Strings have a method startswith() that answers True or False. Use it in an if statement.",
+                "Each line ends with a newline character; strip() removes it. Call it on the line before printing.",
             ],
             "solution": "mydna = open(\"m6_myDNA.fasta\", \"r\")\nfor line in mydna:\n    if line.startswith(\">\"):\n        print(line.strip())\n",
             "topic": "File management",
@@ -45,7 +45,7 @@ MODULE = {
             "expected_description": "3",
             "hints": [
                 "Every sequence starts with one line beginning with >.",
-                "Add 1 to count whenever line.startswith(\">\").",
+                "Use an if statement with startswith() to spot identifier lines, and add 1 to count each time.",
             ],
             "solution": "count = 0\nwith open(\"m6_myDNA.fasta\") as f:\n    for line in f:\n        if line.startswith(\">\"):\n            count += 1\nprint(count)\n",
             "topic": "File management",
@@ -74,8 +74,8 @@ MODULE = {
             "expected_output": "File not found",
             "expected_description": "File not found",
             "hints": [
-                "Opening a file that does not exist raises FileNotFoundError.",
-                "except FileNotFoundError: print(\"File not found\")",
+                "Opening a file that does not exist raises an error named FileNotFoundError. Use that name after except.",
+                "Put the print statement inside the except block, indented under it.",
             ],
             "solution": "try:\n    f = open(\"no_such_file.fasta\")\n    print(f.read())\nexcept FileNotFoundError:\n    print(\"File not found\")\n",
             "topic": "Error handling",
@@ -276,7 +276,7 @@ LESSON = {
         {
             "heading": "11.1 Python Logical Errors (Exceptions)",
             "content": (
-                "Errors that occur at runtime (after passing the syntax test) are called **exceptions** or logical errors.\n\n"
+                "Errors that occur at runtime (after passing the syntax test) are called **exceptions** (they are different from syntax errors, which are found before the program starts).\n\n"
                 "For instance, they occur when we:\n\n"
                 "- try to open a file (for reading) that does not exist (`FileNotFoundError`)\n"
                 "- try to divide a number by zero (`ZeroDivisionError`)\n"

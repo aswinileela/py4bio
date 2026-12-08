@@ -18,7 +18,7 @@ MODULE = {'id': 'm9',
                                 'foo = xr.DataArray(data, coords=[times, locs], dims=["time", "space"])\n'
                                 '\n'
                                 '# print the shape of foo\n',
-                'check_type': 'contains',
+                'check_type': 'exact',
                 'expected_output': '(4, 3)',
                 'expected_description': 'The tuple (4, 3)',
                 'hints': ['`foo.shape` gives a tuple of the length of each dimension.', 'Wrap it in `print()`.'],
@@ -355,9 +355,9 @@ MODULE = {'id': 'm9',
                                 '})\n'
                                 '\n'
                                 '# rename and print list(...data_vars)\n',
-                'check_type': 'contains',
-                'expected_output': 'sample_code',
-                'expected_description': "the list contains 'sample_code'",
+                'check_type': 'exact',
+                'expected_output': "['sample_code', 'variant_id', 'genotype', 'height']",
+                'expected_description': "the variable list with 'sample_code' in place of 'sample_id'",
                 'hints': ['Pass a dictionary `{old: new}` to `rename`.', 'Print `list(r.data_vars)`.'],
                 'solution': 'import numpy as np\n'
                             'import pandas as pd\n'
@@ -454,7 +454,7 @@ MODULE = {'id': 'm9',
                                 'dims=("samples", "homolog"))\n'
                                 '\n'
                                 '# concat and print shape\n',
-                'check_type': 'contains',
+                'check_type': 'exact',
                 'expected_output': '(6, 11, 2)',
                 'expected_description': '(6, 11, 2)',
                 'hints': ['Use `xr.concat([ds.genotype, new_gen], dim="variants")`.', 'Print `.shape` of the result.'],
@@ -634,8 +634,8 @@ MODULE = {'id': 'm9',
                 'topic': 'Masked-based indexing and filtering'},
                {'id': 'm9_e16',
                 'title': 'isin',
-                'question': 'Print, as a Python list, which variants of `ds.variant_id` are in `["rs1", "rs3", '
-                            '"rs10"]` (a list of booleans).\n'
+                'question': 'Use `isin` to test which variants in `ds.variant_id` are in `["rs1", "rs3", '
+                            '"rs10"]`. Print the result as a Python list of booleans (one per variant).\n'
                             '\n'
                             'The data are created for you in the starter code.',
                 'starter_code': 'import numpy as np\n'
@@ -759,7 +759,7 @@ MODULE = {'id': 'm9',
                 'expected_output': '[[[0, 0]], [[0, 0]], [[0, 0]]]',
                 'expected_description': '[[[0, 0]], [[0, 0]], [[0, 0]]]',
                 'hints': ['The mask combines two conditions with `&`.',
-                          '`xr.where(mask, xr.DataArray([0, 0], dims="homolog"), ds.genotype)`.',
+                          '`xr.where(condition, x, y)` uses `x` where the condition is True and `y` elsewhere; `x` can be a small DataArray with dimension `homolog`.',
                           'Assign the result back to `ds["genotype"]`.'],
                 'solution': 'import numpy as np\n'
                             'import pandas as pd\n'
@@ -867,9 +867,9 @@ MODULE = {'id': 'm9',
                                 '})\n'
                                 '\n'
                                 '# sum then mean\n',
-                'check_type': 'number',
-                'expected_output': '1034',
-                'expected_description': '1034 and 172.33 (the check accepts any printed number near 1034)',
+                'check_type': 'exact',
+                'expected_output': '1034\n172.33333333333334',
+                'expected_description': 'the sum 1034, then the mean 172.33333333333334, on two lines',
                 'hints': ['`ds.height.sum(dim="samples")`.', '`.item()` gives a plain number.'],
                 'solution': 'import numpy as np\n'
                             'import pandas as pd\n'

@@ -24,12 +24,12 @@ MODULE = {
             "topic": "Indexes"},
         {
             "id": "m8_e3a", "title": "Exercise #3a: Create a DataFrame",
-            "question": "Create a DataFrame from the `sales`, `customer_account` and `city` lists (columns named `sales`, `customer_account`, `city`, in that order). Print the name of the first column (just the text, for example `sales`-style, not the whole table).",
+            "question": "Create a DataFrame from the `sales`, `customer_account` and `city` lists (columns named `sales`, `customer_account`, `city`, in that order). Print the list of column names with `print(list(df.columns))`.",
             "starter_code": "import pandas as pd\n\nsales = [100, 130, 119, 92, 35]\ncustomer_account = ['B100', 'J101', 'X102', 'P103', 'R104']\ncity = ['BOS', 'LA', 'NYC', 'SF', 'CHI']\n\n# Your code here\n",
-            "check_type": "exact", "expected_output": "sales",
-            "expected_description": "sales",
-            "hints": ["Pass a dict of column name -> list to `pd.DataFrame`.", "`df.columns` lists the column names."],
-            "solution": "import pandas as pd\n\nsales = [100, 130, 119, 92, 35]\ncustomer_account = ['B100', 'J101', 'X102', 'P103', 'R104']\ncity = ['BOS', 'LA', 'NYC', 'SF', 'CHI']\n\ndf = pd.DataFrame({'sales': sales, 'customer_account': customer_account, 'city': city})\nprint(df.columns[0])\n",
+            "check_type": "exact", "expected_output": "['sales', 'customer_account', 'city']",
+            "expected_description": "['sales', 'customer_account', 'city']",
+            "hints": ["Pass a dict of column name -> list to `pd.DataFrame`.", "The dict keys become the column names, in the order you write them. `df.columns` lists them."],
+            "solution": "import pandas as pd\n\nsales = [100, 130, 119, 92, 35]\ncustomer_account = ['B100', 'J101', 'X102', 'P103', 'R104']\ncity = ['BOS', 'LA', 'NYC', 'SF', 'CHI']\n\ndf = pd.DataFrame({'sales': sales, 'customer_account': customer_account, 'city': city})\nprint(list(df.columns))\n",
             "topic": "Basic concepts"},
         {
             "id": "m8_e3b", "title": "Exercise #3b: Sort by city, last customer",
@@ -46,7 +46,7 @@ MODULE = {
             "starter_code": "import pandas as pd\n\ndf = pd.DataFrame({'sales': [100, 130, 119, 92, 35],\n                   'customer_account': ['B100', 'J101', 'X102', 'P103', 'R104'],\n                   'city': ['BOS', 'LA', 'NYC', 'SF', 'CHI']})\n\n# Your code here\n",
             "check_type": "exact", "expected_output": "['customer_account', 'sales', 'city']",
             "expected_description": "['customer_account', 'sales', 'city']",
-            "hints": ["Selecting multiple columns with a list returns them in the order you give.", "`df = df[['customer_account', 'sales', 'city']]`"],
+            "hints": ["Selecting multiple columns with a list of names returns them in the order you give.", "Use double square brackets: `df[[...]]`, with the three names in the new order, and assign the result back to `df`."],
             "solution": "import pandas as pd\n\ndf = pd.DataFrame({'sales': [100, 130, 119, 92, 35],\n                   'customer_account': ['B100', 'J101', 'X102', 'P103', 'R104'],\n                   'city': ['BOS', 'LA', 'NYC', 'SF', 'CHI']})\n\ndf = df[['customer_account', 'sales', 'city']]\nprint(list(df.columns))\n",
             "topic": "Selecting columns"},
         {
