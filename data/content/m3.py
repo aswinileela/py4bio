@@ -112,13 +112,13 @@ MODULE = {
         },
         {
             "id": "m3_e13", "title": "Reproducible random numbers",
-            "question": "Seed the random generator with `42` using `random.seed(42)`. Then print the result of the comparison `random.randrange(1, 10) >= 1`. "
-                        "It prints `True` because the random number is always at least 1, so your output does not depend on luck.",
+            "question": "Seed the random generator with `42` using `random.seed(42)`. Then print the result of the comparison `random.randrange(1, 10) == 2`. "
+                        "With `seed(42)` the first random number is always the same, so the output is reproducible.",
             "starter_code": "import random\n# Answer here\n",
             "check_type": "exact", "expected_output": "True", "expected_description": "output: True",
-            "hints": ["`random.seed(42)` fixes the sequence.",
+            "hints": ["`random.seed(42)` fixes the sequence so the same number comes out every time.",
                       "First line: `random.seed(42)`. Second line: put the comparison inside `print( )`."],
-            "solution": "import random\nrandom.seed(42)\nprint(random.randrange(1, 10) >= 1)", "topic": "random",
+            "solution": "import random\nrandom.seed(42)\nprint(random.randrange(1, 10) == 2)", "topic": "random",
         },
     ],
 }

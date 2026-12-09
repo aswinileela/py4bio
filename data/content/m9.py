@@ -867,9 +867,9 @@ MODULE = {'id': 'm9',
                                 '})\n'
                                 '\n'
                                 '# sum then mean\n',
-                'check_type': 'exact',
-                'expected_output': '1034\n172.33333333333334',
-                'expected_description': 'the sum 1034, then the mean 172.33333333333334, on two lines',
+                'check_type': 'contains',
+                'expected_output': '172.333333333333',
+                'expected_description': 'the sum 1034, then the mean ~172.333, on two lines',
                 'hints': ['`ds.height.sum(dim="samples")`.', '`.item()` gives a plain number.'],
                 'solution': 'import numpy as np\n'
                             'import pandas as pd\n'

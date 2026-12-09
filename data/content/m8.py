@@ -91,7 +91,7 @@ MODULE = {
             "starter_code": "import pandas as pd\n\ndf = pd.read_csv('m8_heart_failure.csv')\n\n# Your code here\n",
             "check_type": "number", "expected_output": "47",
             "expected_description": "47",
-            "hints": ["Series have a `.nunique()` method.", "`print(df['age'].nunique())`"],
+            "hints": ["Series have a `.nunique()` method.", "The `.nunique()` method counts distinct values in a column. Apply it to the `'age'` column."],
             "solution": "import pandas as pd\n\ndf = pd.read_csv('m8_heart_failure.csv')\nprint(df['age'].nunique())\n",
             "topic": "nunique"},
         {

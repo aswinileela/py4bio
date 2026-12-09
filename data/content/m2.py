@@ -37,7 +37,7 @@ MODULE = {
          "starter_code": TXT + "\n# Answer here\n",
          "check_type": "exact", "expected_output": "PYTHON FOR BIOLOGIST",
          "expected_description": "PYTHON FOR BIOLOGIST",
-         "hints": ["Strings have an `upper()` method.", "`print(txt.upper())`"],
+         "hints": ["Strings have an `upper()` method.", "String methods like `.upper()` are called on the variable with a dot. Remember to wrap the result in `print()`."],
          "solution": TXT + "\nprint(txt.upper())\n", "topic": "strings"},
         {"id": "m2_e5", "title": "Replace a character",
          "question": "Replace the character `P` with an `L` in `txt` and print the result.",
@@ -153,15 +153,15 @@ LESSON = {
              "We call this type of line a comment. To include a comment in your source code, start the line with a hash symbol (`#`):"),
          "examples": [
              {"title": "A comment", "code": '# this is a comment, it will be ignored by the computer\nprint("Comments are very useful!")', "note": ""}]},
-        {"heading": "3.5 Manipulating String",
+        {"heading": "3.5 Manipulating Strings",
          "content": (
              "In Python a string is a single character or a longer piece of text. Strings can be delimited using either single quotes or double quotes. "
              "Python's string object has many useful built-in methods. In this section you will examine a subset of these."),
          "examples": []},
-        {"heading": "3.5.1 Creating String",
+        {"heading": "3.5.1 Creating Strings",
          "content": "Strings can use double quotes, or single quotes. Use double quotes when the text itself contains an apostrophe:",
          "examples": [{"title": "Creating strings", "code": 'print("It\'s a beautiful day")\nprint(\'ATGC\')', "note": ""}]},
-        {"heading": "3.5.2 Storing string in Variables",
+        {"heading": "3.5.2 Storing Strings in Variables",
          "content": "We can take a string and assign a name to it using an equals sign. We call this a variable:",
          "examples": [{"title": "Store a DNA sequence", "code": '# store a short DNA sequence in the variable my_dna\nmy_dna = "ATGCGTA"\nprint(my_dna)', "note": ""}]},
         {"heading": "3.5.3 String Length",

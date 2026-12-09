@@ -31,7 +31,7 @@ _MOD = [
        "import numpy as np\nnp.random.seed(0)\n\n# Write your code below\n",
        "contains", "[0.715 0.646 0.964]", "Prints [0.715 0.646 0.964] (one maximum per row)",
        ["`np.random.random((3, 3))` creates the array.",
-        "`arr.max(axis=...)` gives one maximum per row or per column; axis 1 runs across the columns. Finish with `np.round(row_max, 3)` inside `print`."],
+        "To find the maximum along a specific axis, use the `.max(axis=...)` method. Think about which axis number runs across columns vs down rows."],
        "import numpy as np\nnp.random.seed(0)\n\narr = np.random.random((3, 3))\nrow_max = arr.max(axis=1)\nprint(np.round(row_max, 3))",
        "NumPy axes"),
     # ---- 13.3 indexing

@@ -101,7 +101,7 @@ MODULE = {
             "question": "Import numpy as `np` and print the mean of the GC percentages `[40, 45, 50, 55, 60]`.",
             "starter_code": "gc = [40, 45, 50, 55, 60]\n# import numpy as np and print the mean\n",
             "check_type": "number",
-            "expected_output": "50",
+            "expected_output": "50.0",
             "expected_description": "50.0",
             "hints": [
                 "import numpy as np",

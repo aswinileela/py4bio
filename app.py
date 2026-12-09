@@ -1,6 +1,6 @@
 """
 Python for Biologists — AI Tutor
-Modules 1-9 | Student login | Supabase leaderboard | Lesson + Exercise tabs
+Modules 1-10 | Student login | Supabase leaderboard | Lesson + Exercise tabs
 """
 import html as _html
 import re
@@ -283,8 +283,17 @@ def render_login():
                         # Find the exact stored name
                         real_name = next(s["student_name"] for s in board
                                          if s["student_name"].lower() == name.lower())
+                        # Restore completed exercises from leaderboard
+                        try:
+                            from utils.leaderboard import get_student_detail
+                            past = get_student_detail(real_name)
+                            st.session_state.completed = {
+                                r["exercise_id"] for r in past if r.get("exercise_id")
+                            }
+                        except Exception:
+                            pass
                         st.info(
-                            f"Welcome back, **{real_name}**! Your previous progress will be loaded.",
+                            f"Welcome back, **{real_name}**! Your previous progress has been restored.",
                         )
                         st.session_state.student_name = real_name
                         st.rerun()
@@ -393,7 +402,6 @@ def render_sidebar():
             else:
                 st.warning("BioBot offline — no AI feedback", icon="⚠️")
                 st.caption("Add a free Groq key above, or run: `ollama serve`")
-            st.caption("Add a free Groq key above, or run: `ollama serve`")
         st.divider()
         st.markdown('''<div class="theme-tip">🌗 <strong>Light / Dark mode:</strong> click the <strong>⋮</strong> menu (top-right) → <strong>Settings</strong> → choose <em>Light</em>, <em>Dark</em> or <em>Use system setting</em>.</div>''', unsafe_allow_html=True)
         if st.button("Log out", width="stretch"):
@@ -408,6 +416,7 @@ def _md_html(text: str) -> str:
         line = _html.escape(raw.strip())
         line = re.sub(r"`([^`]+)`", r"<code>\1</code>", line)
         line = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", line)
+        line = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", line)
         if re.match(r"^(-|\*|•)\s+", line):
             if not in_list:
                 out.append("<ul>")
@@ -1077,8 +1086,8 @@ def render_leaderboard():
                         ),
                     },
                 )
-    except Exception:
-        pass
+    except Exception as _lb_err:
+        st.caption(f"Could not load module breakdown: {_lb_err}")
 
 
 # ─── Main ─────────────────────────────────────────────────────────────────────
