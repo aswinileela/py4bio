@@ -13,7 +13,7 @@ import numpy as np
 from data.exercises import MODULES
 from data.lessons import LESSONS
 from utils.code_runner import run_code, check_answer, friendly_error
-from utils.ai_tutor import get_feedback, ollama_available
+from utils.ai_tutor import get_feedback, get_qa_answer, ollama_available
 from utils.leaderboard import record_completion, get_leaderboard, get_student_detail
 
 # ─── Page config ──────────────────────────────────────────────────────────────
@@ -185,6 +185,9 @@ button[data-testid="stBaseButton-primary"]:hover{background:#2f5aa3 !important;b
 .bb-violet{background:rgba(139,92,246,.13);border-color:rgba(139,92,246,.55);}
 .bb-rose{background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.50);}
 .bb-teal{background:rgba(20,184,166,.13);border-color:rgba(20,184,166,.55);}
+/* ── Ask BioBot expander ── */
+[class*="st-key-askbb_exp_"] [data-testid="stExpander"]{background:rgba(236,72,153,.10);
+  border:1px solid rgba(236,72,153,.40);border-left:5px solid #ec4899;border-radius:8px;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -203,6 +206,7 @@ def _init():
         "show_solution": set(),
         "groq_api_key": "",
         "active_module_view": "tutorial",  # "tutorial" or "exercises"
+        "askbb_answer": {},
     }
     for k, v in defaults.items():
         if k not in st.session_state:
@@ -517,6 +521,8 @@ def render_lesson(mod: dict):
     st.divider()
 
     for _si, section in enumerate(lesson["sections"]):
+        if section["heading"] == "Exercises":
+            continue  # skip — the Exercises button below handles navigation
         st.markdown(f"### {section['heading']}")
         st.markdown(
             f'<div class="lesson-section">\n\n{section["content"]}\n\n</div>',
@@ -679,6 +685,7 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
         st.session_state.last_result.pop(ex_id, None)
         st.session_state.hint_level.pop(ex_id, None)
         st.session_state.show_solution.discard(ex_id)
+        st.session_state.askbb_answer.pop(ex_id, None)
         st.session_state[code_key] = ex["starter_code"]
         st.rerun()
 
@@ -840,6 +847,35 @@ def render_exercise(mod: dict, ex: dict, ex_num: int = 1):
             f'<div class="hint-box"><strong>Hint {i+1}:</strong> {ex["hints"][i]}</div>',
             unsafe_allow_html=True,
         )
+
+    # ── Ask BioBot ─────────────────────────────────────────────────────────
+    if _ai_available:
+        with st.container(key=f"askbb_exp_{ex_id}"):
+            with st.expander("🤖 Ask BioBot a question about this exercise"):
+                ask_q = st.text_input(
+                    "Type your question:",
+                    key=f"askbb_q_{ex_id}",
+                    max_chars=300,
+                    placeholder="e.g. What does .split() do?",
+                )
+                ask_clicked = st.button("Ask", key=f"askbb_{ex_id}", type="secondary")
+                if ask_clicked and ask_q and ask_q.strip():
+                    with st.spinner("BioBot is thinking..."):
+                        try:
+                            ans = get_qa_answer(
+                                question=ask_q.strip(),
+                                exercise_title=ex["title"],
+                                exercise_description=ex["question"],
+                                student_code=code or st.session_state.get(code_key, ""),
+                                topic=ex["topic"],
+                                api_key=_groq_key(),
+                            )
+                        except Exception as e:
+                            ans = f"## ANSWER\nBioBot could not respond: {e}"
+                        st.session_state.askbb_answer[ex_id] = ans
+        bb_ans = st.session_state.askbb_answer.get(ex_id)
+        if bb_ans:
+            _render_biobot(bb_ans)
 
     # ── Solution ──────────────────────────────────────────────────────────────
     if sol_clicked:
