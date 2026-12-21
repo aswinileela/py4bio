@@ -2,7 +2,7 @@
 
 An interactive, web-based Python course for biology students.
 
-For access, please contact the author.
+For access, please contact aswinileela7@gmail.com.
 
 ## License
 
