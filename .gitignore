@@ -1,0 +1,38 @@
+# Secrets — never commit these
+.streamlit/secrets.toml
+.env
+
+# Plain-text module content (IP — never commit)
+data/content/m*.py
+!data/content/loader.py
+
+# Encryption script (local only)
+encrypt_modules.py
+
+# Local leaderboard data
+leaderboard.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

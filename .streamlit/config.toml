@@ -1,0 +1,5 @@
+# No custom [theme] on purpose: Streamlit's built-in Light / Dark / System switch
+# (menu "⋮" → Settings) then works for every student. app.py adapts its own colours.
+
+[server]
+maxUploadSize = 10
