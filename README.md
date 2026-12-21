@@ -1,7 +1,7 @@
 # Python for Biologists
 
 <p align="center">
-  <img src="assets/logo.jpg" alt="Py4Bio Logo" width="200">
+  <img src="assets/logo.jpg" alt="Py4Bio Logo" width="300">
 </p>
 
 An interactive, web-based Python course for biology students.
